@@ -2,7 +2,10 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#090d14">
+  <link rel="icon" href="data:,">
   <title>Death Stranding 2 — Mapa Interativo da Austrália &amp; Checklist</title>
   <style>
     :root {
@@ -34,11 +37,13 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
+      overscroll-behavior: none;
       background: var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
       font-size: 14px;
       -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
     }
 
     button, input, select {
@@ -49,8 +54,9 @@
     /* Layout */
     .app {
       display: flex;
-      width: 100vw;
+      width: 100%;
       height: 100vh;
+      height: 100dvh;
       overflow: hidden;
       position: relative;
     }
@@ -344,7 +350,11 @@
     .sidebar-body {
       flex: 1;
       overflow-y: auto;
-      padding: 8px 10px 18px;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #26334d transparent;
+      padding: 8px 10px calc(18px + env(safe-area-inset-bottom, 0px));
     }
 
     .sidebar-body::-webkit-scrollbar { width: 8px; }
@@ -512,11 +522,15 @@
     /* Map viewport */
     .map-area {
       flex: 1;
+      min-width: 0;
       position: relative;
       overflow: hidden;
+      overscroll-behavior: none;
       background: #05080d;
       touch-action: none;
       user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
 
     .map-viewport {
@@ -525,6 +539,10 @@
       position: relative;
       cursor: grab;
       overflow: hidden;
+      touch-action: none;
+      overscroll-behavior: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
 
     .map-viewport.dragging {
@@ -545,8 +563,12 @@
 
     .map-image {
       display: block;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
       user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
       -webkit-user-drag: none;
     }
 
@@ -576,8 +598,37 @@
       cursor: pointer;
       pointer-events: auto;
       z-index: 2;
+      contain: layout style;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
       filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.7));
       transition: filter 0.12s, opacity 0.15s;
+    }
+
+    /* Lightweight rendering on mobile/tablet to prevent iOS Safari GPU memory spikes */
+    body.tier-mobile .map-pin,
+    body.tier-tablet .map-pin {
+      filter: none;
+      transition: none;
+    }
+
+    body.tier-mobile .map-pin.done,
+    body.tier-tablet .map-pin.done {
+      opacity: 1;
+      filter: brightness(0) saturate(100%) invert(64%) sepia(93%) saturate(1352%) hue-rotate(88deg) brightness(101%) contrast(101%);
+    }
+
+    body.tier-mobile .map-pin.selected,
+    body.tier-tablet .map-pin.selected {
+      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.95));
+    }
+
+    body.tier-mobile .map-pin.done.selected,
+    body.tier-tablet .map-pin.done.selected {
+      opacity: 1 !important;
+      filter: brightness(0) saturate(100%) invert(64%) sepia(93%) saturate(1352%) hue-rotate(88deg) brightness(101%) contrast(101%) drop-shadow(0 0 8px rgba(56, 189, 248, 0.95));
     }
 
     .map-pin:hover {
@@ -665,8 +716,8 @@
     /* Map floating controls */
     .map-top-left {
       position: absolute;
-      top: 14px;
-      left: 14px;
+      top: calc(14px + env(safe-area-inset-top, 0px));
+      left: calc(14px + env(safe-area-inset-left, 0px));
       z-index: 25;
       display: flex;
       gap: 8px;
@@ -675,8 +726,8 @@
 
     .map-top-right {
       position: absolute;
-      top: 14px;
-      right: 14px;
+      top: calc(14px + env(safe-area-inset-top, 0px));
+      right: calc(14px + env(safe-area-inset-right, 0px));
       z-index: 25;
       display: flex;
       flex-direction: column;
@@ -685,7 +736,9 @@
 
     .float-btn {
       background: rgba(16, 22, 34, 0.92);
+      -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
+      -webkit-tap-highlight-color: transparent;
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 9px;
@@ -728,10 +781,11 @@
     /* Bottom-left cursor coordinate readout */
     .coords-bar {
       position: absolute;
-      bottom: 14px;
-      left: 14px;
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      left: calc(14px + env(safe-area-inset-left, 0px));
       z-index: 20;
       background: rgba(16, 22, 34, 0.88);
+      -webkit-backdrop-filter: blur(6px);
       backdrop-filter: blur(6px);
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -1109,14 +1163,36 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Mobile responsiveness */
-    @media (max-width: 860px) {
+    /* Sidebar drawer backdrop (phones & portrait tablets) */
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 28;
+      background: rgba(3, 6, 12, 0.58);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .sidebar-backdrop.visible {
+      display: block;
+    }
+
+    /* Compact docked sidebar on landscape tablets (iPad Mini, iPad Pro 11", Legion Tab) */
+    @media (max-width: 1280px) and (min-width: 1025px) {
       :root { --sidebar-w: 320px; }
+    }
+
+    /* Drawer sidebar on portrait tablets & phones (<= 1024px) */
+    @media (max-width: 1024px) {
+      :root { --sidebar-w: min(86vw, 340px); }
       .sidebar {
         position: fixed;
         top: 0;
         left: 0;
         bottom: 0;
+        height: 100vh;
+        height: 100dvh;
+        padding-top: env(safe-area-inset-top, 0px);
         margin-left: 0 !important;
         transform: translateX(0);
         box-shadow: var(--shadow);
@@ -1124,14 +1200,68 @@
       .sidebar.collapsed {
         transform: translateX(-105%);
       }
-      .info-card {
-        left: 12px;
-        right: 12px;
-        bottom: 12px;
-        width: auto;
-      }
       .coords-bar {
         display: none;
+      }
+    }
+
+    /* Touch device ergonomics */
+    @media (pointer: coarse) {
+      .coords-bar {
+        display: none;
+      }
+      .float-btn {
+        min-height: 40px;
+      }
+      .zoom-btn {
+        width: 42px;
+        height: 42px;
+        font-size: 20px;
+      }
+      .info-close {
+        width: 32px;
+        height: 32px;
+      }
+    }
+
+    /* Phone-specific compact controls (iPhone 15 / 15 Plus, Android phones) */
+    @media (max-width: 540px) {
+      .map-top-left {
+        top: calc(10px + env(safe-area-inset-top, 0px));
+        left: calc(10px + env(safe-area-inset-left, 0px));
+        gap: 6px;
+      }
+      .map-top-right {
+        top: calc(10px + env(safe-area-inset-top, 0px));
+        right: calc(10px + env(safe-area-inset-right, 0px));
+        gap: 5px;
+      }
+      .float-btn {
+        padding: 8px 10px;
+        font-size: 12.5px;
+      }
+      .btn-label-long {
+        display: none;
+      }
+      .info-card.marker-popover {
+        width: min(296px, calc(100vw - 20px));
+      }
+      .modal-backdrop {
+        padding: 8px;
+      }
+      .modal-box {
+        max-height: calc(100dvh - 16px);
+      }
+      .modal-header {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 12px 14px;
+      }
+      .modal-title {
+        font-size: 14px;
+      }
+      .modal-toolbar {
+        padding: 10px 14px;
       }
     }
 
@@ -1491,13 +1621,14 @@
     /* ===== Corner save-status indicator ===== */
     .save-status {
       position: absolute;
-      bottom: 14px;
-      right: 14px;
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      right: calc(14px + env(safe-area-inset-right, 0px));
       z-index: 24;
       display: inline-flex;
       align-items: center;
       gap: 7px;
       background: rgba(16, 22, 34, 0.9);
+      -webkit-backdrop-filter: blur(6px);
       backdrop-filter: blur(6px);
       border: 1px solid var(--border);
       border-radius: 99px;
@@ -1543,8 +1674,8 @@
 
     @media (max-width: 860px) {
       .save-status {
-        bottom: 10px;
-        right: 10px;
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        right: calc(10px + env(safe-area-inset-right, 0px));
         font-size: 11px;
         padding: 5px 10px 5px 8px;
       }
@@ -1613,11 +1744,13 @@
       <div class="sidebar-body" id="markerListPanel" role="tree" aria-label="Categorias e marcadores"></div>
     </aside>
 
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
     <!-- MAIN MAP AREA -->
     <main class="map-area">
       <div class="map-top-left">
         <button class="float-btn" id="btnToggleSidebar" title="Abrir/Recolher lista">☰ Lista</button>
-        <button class="float-btn" id="btnOpenTable" title="Abrir tabela de coordenadas">☷ Tabela de Coordenadas</button>
+        <button class="float-btn" id="btnOpenTable" title="Abrir tabela de coordenadas">☷ <span>Tabela<span class="btn-label-long"> de Coordenadas</span></span></button>
       </div>
 
       <div class="map-top-right">
@@ -1629,7 +1762,7 @@
 
       <div class="map-viewport" id="mapViewport">
         <div class="map-stage" id="mapStage">
-          <img src="map.jpg" alt="Mapa da Austrália — Death Stranding 2" class="map-image" id="mapImage" draggable="false">
+          <img alt="Mapa da Austrália — Death Stranding 2" class="map-image" id="mapImage" draggable="false" decoding="async">
           <div class="markers-layer" id="markersLayer"></div>
         </div>
       </div>
@@ -1665,7 +1798,7 @@
 
       <div class="map-loading" id="mapLoading">
         <div class="spinner"></div>
-        <div>Carregando mapa em alta resolução (7.874 × 7.593 px)...</div>
+        <div id="mapLoadingText">Carregando mapa...</div>
       </div>
     </main>
   </div>
@@ -1746,6 +1879,43 @@
       const ATLAS_W = DATA.atlasWidth || 654;
       const ATLAS_H = DATA.atlasHeight || 656;
 
+      // Adaptive map resolution tiers so iOS Safari, iPadOS Safari, and Android tablets stay well within GPU/RAM limits
+      const MAP_TIERS = {
+        mobile:  { key: "mobile",  src: "map-mobile.jpg", width: 2400, height: 2314, maxScale: 3.2, label: "2.400 × 2.314 px" },
+        tablet:  { key: "tablet",  src: "map-tablet.jpg", width: 3600, height: 3472, maxScale: 3.5, label: "3.600 × 3.472 px" },
+        desktop: { key: "desktop", src: "map.jpg",        width: MAP_W, height: MAP_H, maxScale: 2.6, label: "7.874 × 7.593 px" }
+      };
+
+      function detectMapTier() {
+        const ua = navigator.userAgent || "";
+        const isIPhone = /iPhone|iPod/i.test(ua);
+        const isIPad = /iPad/i.test(ua) || (navigator.platform === "MacIntel" && (navigator.maxTouchPoints || 0) > 1);
+        const isAndroid = /Android/i.test(ua);
+        const minScreen = window.screen ? Math.min(window.screen.width || 9999, window.screen.height || 9999) : 9999;
+        const minViewport = Math.min(window.innerWidth || 9999, window.innerHeight || 9999);
+        const smallScreen = Math.min(minScreen, minViewport) < 600;
+        const coarsePointer = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+        const lowMem = !!(navigator.deviceMemory && navigator.deviceMemory <= 4);
+
+        if (isIPhone) return "mobile";
+        if (isIPad) return smallScreen ? "mobile" : "tablet";
+        if (isAndroid) return smallScreen ? "mobile" : "tablet";
+        if (smallScreen) return "mobile";
+        if (coarsePointer || lowMem) return "tablet";
+        return "desktop";
+      }
+
+      let activeTier = MAP_TIERS[detectMapTier()];
+      let STAGE_W = activeTier.width;
+      let STAGE_H = activeTier.height;
+      let STAGE_SCALE_X = STAGE_W / MAP_W;
+      let STAGE_SCALE_Y = STAGE_H / MAP_H;
+      let STAGE_RATIO = STAGE_W / MAP_W;
+      const IS_TOUCH_DEVICE = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches) || (navigator.maxTouchPoints || 0) > 0;
+
+      document.body.classList.add("tier-" + activeTier.key);
+      if (IS_TOUCH_DEVICE) document.body.classList.add("is-touch");
+
       // Maps for fast lookup
       const catBySlug = Object.create(null);
       for (const c of DATA.categories) catBySlug[c.slug] = c;
@@ -1768,7 +1938,7 @@
       // Map transform state
       let scale = 0.15;
       let minScale = 0.08;
-      let maxScale = 2.6;
+      let maxScale = activeTier.maxScale;
       let tx = 0;
       let ty = 0;
       let isDragging = false;
@@ -1789,6 +1959,7 @@
 
       // DOM refs
       const sidebar = document.getElementById("sidebar");
+      const sidebarBackdrop = document.getElementById("sidebarBackdrop");
       const btnCloseSidebar = document.getElementById("btnCloseSidebar");
       const btnToggleSidebar = document.getElementById("btnToggleSidebar");
       const progressCount = document.getElementById("progressCount");
@@ -1814,6 +1985,7 @@
       const mapImage = document.getElementById("mapImage");
       const markersLayer = document.getElementById("markersLayer");
       const mapLoading = document.getElementById("mapLoading");
+      const mapLoadingText = document.getElementById("mapLoadingText");
       const coordsBar = document.getElementById("coordsBar");
       const zoomBadge = document.getElementById("zoomBadge");
       const btnZoomIn = document.getElementById("btnZoomIn");
@@ -1958,43 +2130,60 @@
       }
 
       // Initialize map dimensions
-      mapStage.style.width = MAP_W + "px";
-      mapStage.style.height = MAP_H + "px";
-      mapImage.width = MAP_W;
-      mapImage.height = MAP_H;
+      function applyStageDimensions() {
+        mapStage.style.width = STAGE_W + "px";
+        mapStage.style.height = STAGE_H + "px";
+        mapImage.width = STAGE_W;
+        mapImage.height = STAGE_H;
+        maxScale = activeTier.maxScale;
+      }
+
+      function repositionAllPins() {
+        for (const m of DATA.markers) {
+          const btn = pinElById[m.id];
+          if (!btn) continue;
+          btn.style.left = (m.x_px * STAGE_SCALE_X).toFixed(2) + "px";
+          btn.style.top = (m.y_px * STAGE_SCALE_Y).toFixed(2) + "px";
+        }
+      }
+
+      applyStageDimensions();
 
       // Build all 297 pins once on the map layer
       function buildMapPins() {
         const frag = document.createDocumentFragment();
+        const noHover = !!(window.matchMedia && window.matchMedia("(hover: none)").matches);
         for (const m of DATA.markers) {
           const cat = catBySlug[m.type_slug];
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "map-pin";
           btn.dataset.id = m.id;
-          btn.style.left = m.x_px + "px";
-          btn.style.top = m.y_px + "px";
+          btn.style.left = (m.x_px * STAGE_SCALE_X).toFixed(2) + "px";
+          btn.style.top = (m.y_px * STAGE_SCALE_Y).toFixed(2) + "px";
           btn.style.backgroundPosition = (-cat.icon.offsetX) + "px " + (-cat.icon.offsetY) + "px";
           btn.setAttribute("aria-label", m.nome + " (" + m.categoria + ")");
           if (completedSet.has(m.id)) btn.classList.add("done");
 
           btn.addEventListener("click", (e) => {
             e.stopPropagation();
-            if (dragMoved) return;
+            if (dragMoved || (performance.now() - lastTouchTapAt < 450)) return;
             selectMarker(m.id, { panToMap: false, scrollList: true });
           });
 
-          btn.addEventListener("mouseenter", (e) => {
-            if (selectedId) return; // balloon is open: no hover tooltip on top of it
-            ttTitle.textContent = m.nome;
-            ttCat.textContent = m.categoria + (completedSet.has(m.id) ? " · Concluído ✓" : "");
-            hoverTooltip.classList.add("visible");
-            positionTooltip(e.clientX, e.clientY);
-          });
+          if (!noHover) {
+            btn.addEventListener("mouseenter", (e) => {
+              if (selectedId) return; // balloon is open: no hover tooltip on top of it
+              ttTitle.textContent = m.nome;
+              ttCat.textContent = m.categoria + (completedSet.has(m.id) ? " · Concluído ✓" : "");
+              hoverTooltip.classList.add("visible");
+              positionTooltip(e.clientX, e.clientY);
+            });
 
-          btn.addEventListener("mousemove", (e) => {
-            positionTooltip(e.clientX, e.clientY);
-          });
+            btn.addEventListener("mousemove", (e) => {
+              positionTooltip(e.clientX, e.clientY);
+            });
+          }
 
           btn.addEventListener("mouseleave", () => {
             hoverTooltip.classList.remove("visible");
@@ -2349,8 +2538,12 @@
         updateInfoCard(id);
 
         if (opts && opts.panToMap) {
-          const targetScale = Math.max(scale, 0.55);
-          centerOnMapPoint(m.x_px, m.y_px, targetScale, true);
+          const desiredStageScale = Math.min(maxScale, 0.55 / STAGE_RATIO);
+          const targetScale = Math.max(scale, desiredStageScale);
+          centerOnMapPoint(m.x_px * STAGE_SCALE_X, m.y_px * STAGE_SCALE_Y, targetScale, true);
+          if (isDrawerMode() && !sidebar.classList.contains("collapsed")) {
+            setSidebarCollapsed(true);
+          }
         }
         positionPopover();
 
@@ -2423,7 +2616,10 @@
       }
 
       function currentPinScreenHeight(s) {
-        return 30 + 18 * Math.min(1, s / 0.85);
+        const canonicalScale = s * STAGE_RATIO;
+        const base = IS_TOUCH_DEVICE ? 34 : 30;
+        const span = IS_TOUCH_DEVICE ? 16 : 18;
+        return base + span * Math.min(1, canonicalScale / 0.85);
       }
 
       function positionPopover() {
@@ -2440,8 +2636,8 @@
         const live = readStageTransform();
         const vpW = mapViewport.clientWidth;
         const vpH = mapViewport.clientHeight;
-        const px = live.x + m.x_px * live.s;      // pin tip
-        const py = live.y + m.y_px * live.s;
+        const px = live.x + (m.x_px * STAGE_SCALE_X) * live.s;      // pin tip
+        const py = live.y + (m.y_px * STAGE_SCALE_Y) * live.s;
         const pinH = currentPinScreenHeight(live.s) * (pin && pin.classList.contains("selected") ? 1.28 : 1);
         const pinW = pinH * (66 / 88);
         const anchorY = py - pinH * 0.5;           // vertical middle of the icon
@@ -2449,7 +2645,8 @@
         const bw = infoCard.offsetWidth;
         const bh = infoCard.offsetHeight;
         const gap = 12;
-        const margin = 8;
+        const margin = 10;
+        const bottomSafe = vpW <= 600 ? 52 : margin;
 
         // Default: right side of the pin; flip to left near the right edge
         let side = "right";
@@ -2463,9 +2660,9 @@
         }
         left = Math.max(margin, Math.min(left, vpW - bw - margin));
 
-        // Clamp vertically inside the map area
+        // Clamp vertically inside the map area (avoiding bottom save-status pill on phones)
         let top = anchorY - bh / 2;
-        top = Math.max(margin, Math.min(top, vpH - bh - margin));
+        top = Math.max(margin, Math.min(top, vpH - bh - bottomSafe));
 
         // Narrow screens: if the balloon would overlap the pin horizontally, place it below/above the pin
         const pinLeft = px - pinW / 2;
@@ -2475,10 +2672,10 @@
           side = "below";
           left = Math.max(margin, Math.min(px - bw / 2, vpW - bw - margin));
           top = py + gap + 6;
-          if (top + bh > vpH - margin) {
+          if (top + bh > vpH - bottomSafe) {
             const above = py - pinH - gap - bh;
             if (above >= margin) { side = "above"; top = above; }
-            else top = Math.max(margin, vpH - bh - margin);
+            else top = Math.max(margin, vpH - bh - bottomSafe);
           }
         }
 
@@ -2533,12 +2730,12 @@
         }
         mapStage.style.transform = "translate3d(" + tx.toFixed(2) + "px, " + ty.toFixed(2) + "px, 0) scale(" + scale.toFixed(5) + ")";
 
-        // Keep markers crisp and well-proportioned at every zoom level (tip locked at x_px, y_px)
-        const targetScreenHeight = 30 + 18 * Math.min(1, scale / 0.85);
+        // Keep markers crisp and well-proportioned at every zoom level (tip locked at pin coords)
+        const targetScreenHeight = currentPinScreenHeight(scale);
         const pinScale = (targetScreenHeight / 88) / scale;
         markersLayer.style.setProperty("--pin-scale", pinScale.toFixed(5));
 
-        zoomBadge.textContent = Math.round(scale * 100) + "%";
+        zoomBadge.textContent = Math.round(scale * STAGE_RATIO * 100) + "%";
 
         positionPopover();
         if (animate) followPopoverDuringAnimation(420);
@@ -2547,12 +2744,12 @@
       function fitMapToViewport(animate) {
         const rect = mapViewport.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
-        const pad = 24;
-        const fitScale = Math.min((rect.width - pad) / MAP_W, (rect.height - pad) / MAP_H);
+        const pad = rect.width <= 540 ? 12 : 24;
+        const fitScale = Math.min((rect.width - pad) / STAGE_W, (rect.height - pad) / STAGE_H);
         minScale = Math.max(0.05, fitScale * 0.75);
         scale = fitScale;
-        tx = (rect.width - MAP_W * scale) / 2;
-        ty = (rect.height - MAP_H * scale) / 2;
+        tx = (rect.width - STAGE_W * scale) / 2;
+        ty = (rect.height - STAGE_H * scale) / 2;
         applyTransform(!!animate);
       }
 
@@ -2584,11 +2781,21 @@
         zoomAtViewportPoint(scale * factor, vx, vy, false);
       }, { passive: false });
 
-      // Pointer pan & pinch-to-zoom
+      // Prevent iOS Safari proprietary pinch-zoom on the page when pinching inside the map
+      for (const evt of ["gesturestart", "gesturechange", "gestureend"]) {
+        mapViewport.addEventListener(evt, (e) => e.preventDefault(), { passive: false });
+      }
+      mapViewport.addEventListener("touchmove", (e) => {
+        if (e.touches && e.touches.length >= 2) e.preventDefault();
+      }, { passive: false });
+
+      let lastTouchTapAt = -10000;
+
+      // Pointer pan & pinch-to-zoom (works across iOS Safari, iPadOS Safari, Android Chrome & Firefox)
       mapViewport.addEventListener("pointerdown", (e) => {
         if (e.button !== 0 && e.pointerType === "mouse") return;
         activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-        mapViewport.setPointerCapture(e.pointerId);
+        try { mapViewport.setPointerCapture(e.pointerId); } catch (_) { /* ignore on Firefox/Safari edge cases */ }
 
         if (activePointers.size === 1) {
           isDragging = true;
@@ -2600,6 +2807,8 @@
           mapViewport.classList.add("dragging");
         } else if (activePointers.size === 2) {
           isDragging = false;
+          dragMoved = true;
+          pressedPinId = null;
           const pts = Array.from(activePointers.values());
           pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
           pinchStartScale = scale;
@@ -2612,14 +2821,16 @@
       });
 
       mapViewport.addEventListener("pointermove", (e) => {
-        // Update live cursor coordinates
+        // Update live canonical cursor coordinates (mouse/pen only)
         const rect = mapViewport.getBoundingClientRect();
-        const mx = Math.round((e.clientX - rect.left - tx) / scale);
-        const my = Math.round((e.clientY - rect.top - ty) / scale);
-        if (mx >= 0 && mx <= MAP_W && my >= 0 && my <= MAP_H) {
-          coordsBar.textContent = "Cursor: X " + mx + " px · Y " + my + " px";
-        } else {
-          coordsBar.textContent = "Cursor: fora do mapa";
+        if (e.pointerType !== "touch") {
+          const mx = Math.round(((e.clientX - rect.left - tx) / scale) / STAGE_SCALE_X);
+          const my = Math.round(((e.clientY - rect.top - ty) / scale) / STAGE_SCALE_Y);
+          if (mx >= 0 && mx <= MAP_W && my >= 0 && my <= MAP_H) {
+            coordsBar.textContent = "Cursor: X " + mx + " px · Y " + my + " px";
+          } else {
+            coordsBar.textContent = "Cursor: fora do mapa";
+          }
         }
 
         if (!activePointers.has(e.pointerId)) return;
@@ -2641,7 +2852,8 @@
         } else if (isDragging) {
           const dx = e.clientX - dragStartX;
           const dy = e.clientY - dragStartY;
-          if (Math.abs(dx) > 4 || Math.abs(dy) > 4) dragMoved = true;
+          const dragThreshold = e.pointerType === "touch" ? 10 : 4;
+          if (Math.abs(dx) > dragThreshold || Math.abs(dy) > dragThreshold) dragMoved = true;
           tx = dragOriginTx + dx;
           ty = dragOriginTy + dy;
           applyTransform(false);
@@ -2649,16 +2861,31 @@
       });
 
       function endPointer(e) {
+        const wasTouch = e.pointerType === "touch";
+        const wasCancel = e.type === "pointercancel" || e.type === "lostpointercapture";
         activePointers.delete(e.pointerId);
         if (activePointers.size === 0) {
+          const tapped = wasTouch && !wasCancel && !dragMoved;
+          const tapPinId = pressedPinId;
           isDragging = false;
           mapViewport.classList.remove("dragging");
+          if (tapped) {
+            pressedPinId = null;
+            lastTouchTapAt = performance.now();
+            if (tapPinId) {
+              selectMarker(tapPinId, { panToMap: false, scrollList: true });
+            } else if (selectedId) {
+              closeInfoCard();
+            }
+          }
+          if (wasCancel) pressedPinId = null;
           setTimeout(() => { dragMoved = false; }, 0);
         }
       }
 
       mapViewport.addEventListener("pointerup", endPointer);
       mapViewport.addEventListener("pointercancel", endPointer);
+      mapViewport.addEventListener("lostpointercapture", endPointer);
 
       // The viewport calls setPointerCapture on pointerdown, so the ensuing "click"
       // is retargeted to the viewport. Remember which pin (if any) was pressed.
@@ -2670,6 +2897,7 @@
 
       // Click on empty map space (not a drag) closes the balloon; click on a pin selects it
       mapViewport.addEventListener("click", (e) => {
+        if (performance.now() - lastTouchTapAt < 450) { pressedPinId = null; return; }
         if (dragMoved) { pressedPinId = null; return; }
         const directPin = e.target.closest ? e.target.closest(".map-pin") : null;
         const pinId = directPin ? directPin.dataset.id : pressedPinId;
@@ -2698,12 +2926,35 @@
 
       btnResetView.addEventListener("click", () => fitMapToViewport(true));
 
-      // Sidebar toggle
+      // Sidebar toggle & drawer mode (<= 1024px)
+      function isDrawerMode() {
+        return window.innerWidth <= 1024;
+      }
+
+      function syncSidebarBackdrop() {
+        const openDrawer = isDrawerMode() && !sidebar.classList.contains("collapsed");
+        sidebarBackdrop.classList.toggle("visible", openDrawer);
+      }
+
+      function setSidebarCollapsed(collapsed) {
+        sidebar.classList.toggle("collapsed", collapsed);
+        syncSidebarBackdrop();
+        afterSidebarTransition();
+      }
+
       function afterSidebarTransition() {
         setTimeout(() => { positionPopover(); followPopoverDuringAnimation(300); }, 240);
       }
-      btnCloseSidebar.addEventListener("click", () => { sidebar.classList.add("collapsed"); afterSidebarTransition(); });
-      btnToggleSidebar.addEventListener("click", () => { sidebar.classList.toggle("collapsed"); afterSidebarTransition(); });
+
+      btnCloseSidebar.addEventListener("click", () => setSidebarCollapsed(true));
+      btnToggleSidebar.addEventListener("click", () => setSidebarCollapsed(!sidebar.classList.contains("collapsed")));
+      sidebarBackdrop.addEventListener("click", () => setSidebarCollapsed(true));
+
+      // On phones & portrait tablets, start with the sidebar closed so the map fills 100% of the screen
+      if (isDrawerMode()) {
+        sidebar.classList.add("collapsed");
+        syncSidebarBackdrop();
+      }
 
       // Search & filters
       searchInput.addEventListener("input", () => {
@@ -3072,6 +3323,11 @@
       });
       window.addEventListener("scroll", hideBtnTip, true);
       window.addEventListener("resize", hideBtnTip);
+      window.addEventListener("touchstart", (e) => {
+        if (btnTipTarget && !(e.target && e.target.closest && e.target.closest("[data-tip]"))) {
+          hideBtnTip();
+        }
+      }, { passive: true });
 
       renderSaveStatus();
 
@@ -3086,21 +3342,52 @@
         fitMapToViewport(false);
       }
 
-      if (mapImage.complete && mapImage.naturalWidth > 0) {
-        finishLoading();
-      } else {
-        mapImage.addEventListener("load", finishLoading, { once: true });
-        mapImage.addEventListener("error", () => {
-          mapLoading.innerHTML = "<div>Não foi possível carregar <code>map.jpg</code>. Verifique se o arquivo está na mesma pasta do <code>index.html</code>.</div>";
-        }, { once: true });
+      function loadMapTier(tierKey) {
+        activeTier = MAP_TIERS[tierKey];
+        STAGE_W = activeTier.width;
+        STAGE_H = activeTier.height;
+        STAGE_SCALE_X = STAGE_W / MAP_W;
+        STAGE_SCALE_Y = STAGE_H / MAP_H;
+        STAGE_RATIO = STAGE_W / MAP_W;
+        applyStageDimensions();
+        repositionAllPins();
+        if (mapLoadingText) {
+          mapLoadingText.textContent = "Carregando mapa (" + activeTier.label + ")...";
+        }
+        mapImage.onload = finishLoading;
+        mapImage.onerror = () => {
+          if (tierKey === "desktop") {
+            loadMapTier("tablet");
+          } else if (tierKey === "tablet") {
+            loadMapTier("mobile");
+          } else {
+            mapLoading.innerHTML = "<div>Não foi possível carregar o mapa (<code>" + activeTier.src + "</code>). Verifique se os arquivos estão na mesma pasta do <code>index.html</code>.</div>";
+          }
+        };
+        mapImage.src = activeTier.src;
+        if (mapImage.complete && mapImage.naturalWidth > 0) {
+          finishLoading();
+        }
       }
 
+      loadMapTier(activeTier.key);
+
+      let lastResizeW = window.innerWidth;
+      let lastResizeH = window.innerHeight;
       window.addEventListener("resize", () => {
         const rect = mapViewport.getBoundingClientRect();
         if (rect.width && rect.height) {
-          minScale = Math.max(0.05, Math.min((rect.width - 24) / MAP_W, (rect.height - 24) / MAP_H) * 0.75);
+          minScale = Math.max(0.05, Math.min((rect.width - 24) / STAGE_W, (rect.height - 24) / STAGE_H) * 0.75);
         }
-        positionPopover();
+        syncSidebarBackdrop();
+        // If orientation changed significantly on mobile/tablet, refit smoothly
+        if (Math.abs(window.innerWidth - lastResizeW) > 120 && Math.abs(window.innerHeight - lastResizeH) > 120) {
+          fitMapToViewport(false);
+        } else {
+          positionPopover();
+        }
+        lastResizeW = window.innerWidth;
+        lastResizeH = window.innerHeight;
       });
     })();
   </script>
