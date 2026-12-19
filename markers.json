@@ -1,6 +1,5 @@
 {
   "mapName": "Austrália — Death Stranding 2: On the Beach",
-  "source": "https://www.ign.com/maps/death-stranding-2-on-the-beach/australia",
   "mapWidth": 7874,
   "mapHeight": 7593,
   "atlasWidth": 654,
@@ -304,7 +303,6 @@
   "markers": [
     {
       "id": "death-stranding-2-on-the-beach:australia:462683:13088",
-      "ign_id": "462683",
       "indicador": "apac_facility",
       "type_slug": "13088",
       "nome": "East Fort Knot (F4)",
@@ -319,7 +317,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462678:13088",
-      "ign_id": "462678",
       "indicador": "apac_facility",
       "type_slug": "13088",
       "nome": "Eastern Environmental Observatory",
@@ -334,7 +331,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462698:13088",
-      "ign_id": "462698",
       "indicador": "apac_facility",
       "type_slug": "13088",
       "nome": "F2 South Distribution Center",
@@ -349,7 +345,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462674:13088",
-      "ign_id": "462674",
       "indicador": "apac_facility",
       "type_slug": "13088",
       "nome": "F5 East Distribution Center",
@@ -364,7 +359,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462680:13088",
-      "ign_id": "462680",
       "indicador": "apac_facility",
       "type_slug": "13088",
       "nome": "F6 South Fort Knot",
@@ -379,7 +373,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462676:13088",
-      "ign_id": "462676",
       "indicador": "apac_facility",
       "type_slug": "13088",
       "nome": "F7 North Distribution Center",
@@ -394,7 +387,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462693:13088",
-      "ign_id": "462693",
       "indicador": "apac_facility",
       "type_slug": "13088",
       "nome": "Heartman's Lab",
@@ -409,7 +401,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462699:13088",
-      "ign_id": "462699",
       "indicador": "apac_facility",
       "type_slug": "13088",
       "nome": "Northern Environmental Observatory",
@@ -424,7 +415,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462679:13088",
-      "ign_id": "462679",
       "indicador": "apac_facility",
       "type_slug": "13088",
       "nome": "Southern Environmental Observatory",
@@ -439,7 +429,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462848:13088",
-      "ign_id": "462848",
       "indicador": "apac_facility",
       "type_slug": "13088",
       "nome": "Terminal Fort Knot (F8)",
@@ -454,7 +443,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462667:13088",
-      "ign_id": "462667",
       "indicador": "apac_facility",
       "type_slug": "13088",
       "nome": "West Fort Knot (F1)",
@@ -469,7 +457,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462665:13088",
-      "ign_id": "462665",
       "indicador": "apac_facility",
       "type_slug": "13088",
       "nome": "Western Environmental Observatory",
@@ -484,7 +471,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462672:13093",
-      "ign_id": "462672",
       "indicador": "prepper_shelter",
       "type_slug": "13093",
       "nome": "Animal Shelter",
@@ -499,7 +485,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462957:13093",
-      "ign_id": "462957",
       "indicador": "prepper_shelter",
       "type_slug": "13093",
       "nome": "BPAS",
@@ -514,7 +499,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462956:13093",
-      "ign_id": "462956",
       "indicador": "prepper_shelter",
       "type_slug": "13093",
       "nome": "Mr. Impossible",
@@ -529,7 +513,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462668:13093",
-      "ign_id": "462668",
       "indicador": "prepper_shelter",
       "type_slug": "13093",
       "nome": "Rainbow Valley",
@@ -544,7 +527,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462669:13093",
-      "ign_id": "462669",
       "indicador": "prepper_shelter",
       "type_slug": "13093",
       "nome": "Rainy's Shelter",
@@ -559,7 +541,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462675:13093",
-      "ign_id": "462675",
       "indicador": "prepper_shelter",
       "type_slug": "13093",
       "nome": "The Adventurer",
@@ -574,7 +555,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462965:13093",
-      "ign_id": "462965",
       "indicador": "prepper_shelter",
       "type_slug": "13093",
       "nome": "The Aeronautical Engineer",
@@ -589,7 +569,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462694:13093",
-      "ign_id": "462694",
       "indicador": "prepper_shelter",
       "type_slug": "13093",
       "nome": "The Architect",
@@ -604,7 +583,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462684:13093",
-      "ign_id": "462684",
       "indicador": "prepper_shelter",
       "type_slug": "13093",
       "nome": "The Chronobiologist",
@@ -619,7 +597,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462691:13093",
-      "ign_id": "462691",
       "indicador": "prepper_shelter",
       "type_slug": "13093",
       "nome": "The Data Scientist",
@@ -634,7 +611,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462696:13093",
-      "ign_id": "462696",
       "indicador": "prepper_shelter",
       "type_slug": "13093",
       "nome": "The Dowser",
@@ -649,7 +625,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462673:13093",
-      "ign_id": "462673",
       "indicador": "prepper_shelter",
       "type_slug": "13093",
       "nome": "The Fisherman",
@@ -664,7 +639,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462685:13093",
-      "ign_id": "462685",
       "indicador": "prepper_shelter",
       "type_slug": "13093",
       "nome": "The Ghost Hunter",
@@ -679,7 +653,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462662:13093",
-      "ign_id": "462662",
       "indicador": "prepper_shelter",
       "type_slug": "13093",
       "nome": "The Government's Base",
@@ -694,7 +667,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462671:13093",
-      "ign_id": "462671",
       "indicador": "prepper_shelter",
       "type_slug": "13093",
       "nome": "The Inventor",
@@ -709,7 +681,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462663:13093",
-      "ign_id": "462663",
       "indicador": "prepper_shelter",
       "type_slug": "13093",
       "nome": "The Lone Commander",
@@ -724,7 +695,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462688:13093",
-      "ign_id": "462688",
       "indicador": "prepper_shelter",
       "type_slug": "13093",
       "nome": "The Mechanic",
@@ -739,7 +709,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462700:13093",
-      "ign_id": "462700",
       "indicador": "prepper_shelter",
       "type_slug": "13093",
       "nome": "The Metagenomicist",
@@ -754,7 +723,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462687:13093",
-      "ign_id": "462687",
       "indicador": "prepper_shelter",
       "type_slug": "13093",
       "nome": "The Motherhood",
@@ -769,7 +737,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462666:13093",
-      "ign_id": "462666",
       "indicador": "prepper_shelter",
       "type_slug": "13093",
       "nome": "The Musician",
@@ -784,7 +751,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462677:13093",
-      "ign_id": "462677",
       "indicador": "prepper_shelter",
       "type_slug": "13093",
       "nome": "The Phantom Smith",
@@ -799,7 +765,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462690:13093",
-      "ign_id": "462690",
       "indicador": "prepper_shelter",
       "type_slug": "13093",
       "nome": "The Pioneer",
@@ -814,7 +779,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462692:13093",
-      "ign_id": "462692",
       "indicador": "prepper_shelter",
       "type_slug": "13093",
       "nome": "The Pizza Chef",
@@ -829,7 +793,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462682:13093",
-      "ign_id": "462682",
       "indicador": "prepper_shelter",
       "type_slug": "13093",
       "nome": "The Tar Therapist",
@@ -844,7 +807,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462659:13094",
-      "ign_id": "462659",
       "indicador": "location",
       "type_slug": "13094",
       "nome": "Plate Gate",
@@ -859,7 +821,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462697:13095",
-      "ign_id": "462697",
       "indicador": "mine",
       "type_slug": "13095",
       "nome": "Mine Near F3 Crater",
@@ -874,7 +835,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462670:13095",
-      "ign_id": "462670",
       "indicador": "mine",
       "type_slug": "13095",
       "nome": "Mine North of F1",
@@ -889,7 +849,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462681:13095",
-      "ign_id": "462681",
       "indicador": "mine",
       "type_slug": "13095",
       "nome": "Mine North of F6",
@@ -904,7 +863,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462701:13095",
-      "ign_id": "462701",
       "indicador": "mine",
       "type_slug": "13095",
       "nome": "Mine North of Tar Lake",
@@ -919,7 +877,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462689:13095",
-      "ign_id": "462689",
       "indicador": "mine",
       "type_slug": "13095",
       "nome": "Northeastern Mine",
@@ -934,7 +891,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462686:13095",
-      "ign_id": "462686",
       "indicador": "mine",
       "type_slug": "13095",
       "nome": "Savanna Mine",
@@ -949,7 +905,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462664:13095",
-      "ign_id": "462664",
       "indicador": "mine",
       "type_slug": "13095",
       "nome": "Smoke Hill Mine",
@@ -964,7 +919,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:464338:13095",
-      "ign_id": "464338",
       "indicador": "mine",
       "type_slug": "13095",
       "nome": "South Edge Mine",
@@ -979,7 +933,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462695:13095",
-      "ign_id": "462695",
       "indicador": "mine",
       "type_slug": "13095",
       "nome": "Twin Valley Mine",
@@ -994,7 +947,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462981:13089",
-      "ign_id": "462981",
       "indicador": "hot_spring",
       "type_slug": "13089",
       "nome": "Chiral Spring",
@@ -1009,7 +961,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:464340:13089",
-      "ign_id": "464340",
       "indicador": "hot_spring",
       "type_slug": "13089",
       "nome": "Clairovoyant Spring",
@@ -1024,7 +975,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:464329:13089",
-      "ign_id": "464329",
       "indicador": "hot_spring",
       "type_slug": "13089",
       "nome": "Digestive Spring",
@@ -1039,7 +989,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462982:13089",
-      "ign_id": "462982",
       "indicador": "hot_spring",
       "type_slug": "13089",
       "nome": "Healing Spring",
@@ -1054,7 +1003,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462980:13089",
-      "ign_id": "462980",
       "indicador": "hot_spring",
       "type_slug": "13089",
       "nome": "Heartman's Spring",
@@ -1069,7 +1017,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:464330:13089",
-      "ign_id": "464330",
       "indicador": "hot_spring",
       "type_slug": "13089",
       "nome": "Metallic Spring",
@@ -1084,7 +1031,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462952:13089",
-      "ign_id": "462952",
       "indicador": "hot_spring",
       "type_slug": "13089",
       "nome": "Miracle Spring",
@@ -1099,7 +1045,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:464339:13089",
-      "ign_id": "464339",
       "indicador": "hot_spring",
       "type_slug": "13089",
       "nome": "Recharging Spring",
@@ -1114,7 +1059,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:464341:13089",
-      "ign_id": "464341",
       "indicador": "hot_spring",
       "type_slug": "13089",
       "nome": "Tar Spring",
@@ -1129,7 +1073,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462786:13098",
-      "ign_id": "462786",
       "indicador": "photo_spot",
       "type_slug": "13098",
       "nome": "Great Falls",
@@ -1144,7 +1087,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462943:13098",
-      "ign_id": "462943",
       "indicador": "photo_spot",
       "type_slug": "13098",
       "nome": "North Edge Ridge",
@@ -1159,7 +1101,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462706:13098",
-      "ign_id": "462706",
       "indicador": "photo_spot",
       "type_slug": "13098",
       "nome": "Orange Coast",
@@ -1174,7 +1115,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462944:13092",
-      "ign_id": "462944",
       "indicador": "point_of_interest",
       "type_slug": "13092",
       "nome": "Armed Survivalist Base East of the F2 South Distribution Center: Northeastern Area",
@@ -1189,7 +1129,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462818:13092",
-      "ign_id": "462818",
       "indicador": "point_of_interest",
       "type_slug": "13092",
       "nome": "Armed Survivalist Base Southeast of the Phantom Smith: Eastern Area",
@@ -1204,7 +1143,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462819:13092",
-      "ign_id": "462819",
       "indicador": "point_of_interest",
       "type_slug": "13092",
       "nome": "Armed Survivalist Base Southeast of the Phantom Smith: Northern Area",
@@ -1219,7 +1157,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462708:13092",
-      "ign_id": "462708",
       "indicador": "point_of_interest",
       "type_slug": "13092",
       "nome": "Brigand Base North of the Government's Base: Northeastern Area",
@@ -1234,7 +1171,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462709:13092",
-      "ign_id": "462709",
       "indicador": "point_of_interest",
       "type_slug": "13092",
       "nome": "Brigand Base North of the Government's Base: Southeastern Area",
@@ -1249,7 +1185,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462718:13092",
-      "ign_id": "462718",
       "indicador": "point_of_interest",
       "type_slug": "13092",
       "nome": "Brigand Base Southeast of F1: Southern Area",
@@ -1264,7 +1199,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462719:13092",
-      "ign_id": "462719",
       "indicador": "point_of_interest",
       "type_slug": "13092",
       "nome": "Brigand Base Southeast of F1: Western Area",
@@ -1279,7 +1213,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462736:13092",
-      "ign_id": "462736",
       "indicador": "point_of_interest",
       "type_slug": "13092",
       "nome": "Chiral Soil",
@@ -1294,7 +1227,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462728:13092",
-      "ign_id": "462728",
       "indicador": "point_of_interest",
       "type_slug": "13092",
       "nome": "Rainbow Valley Entrance",
@@ -1309,7 +1241,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462931:13092",
-      "ign_id": "462931",
       "indicador": "point_of_interest",
       "type_slug": "13092",
       "nome": "Red Mist Cliffs: Western Area",
@@ -1324,7 +1255,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462745:13092",
-      "ign_id": "462745",
       "indicador": "point_of_interest",
       "type_slug": "13092",
       "nome": "Remains of the Scarlet River",
@@ -1339,7 +1269,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462947:13092",
-      "ign_id": "462947",
       "indicador": "point_of_interest",
       "type_slug": "13092",
       "nome": "Remains of Twin Valley River",
@@ -1354,7 +1283,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462722:13092",
-      "ign_id": "462722",
       "indicador": "point_of_interest",
       "type_slug": "13092",
       "nome": "Ruins of West River Bridge",
@@ -1369,7 +1297,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462782:13092",
-      "ign_id": "462782",
       "indicador": "point_of_interest",
       "type_slug": "13092",
       "nome": "Twin Valley Tunnel",
@@ -1384,7 +1311,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462829:13112",
-      "ign_id": "462829",
       "indicador": "magellan_dock",
       "type_slug": "13112",
       "nome": "Animal Shelter",
@@ -1399,7 +1325,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462837:13112",
-      "ign_id": "462837",
       "indicador": "magellan_dock",
       "type_slug": "13112",
       "nome": "East Fort Knot (F4)",
@@ -1414,7 +1339,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462976:13112",
-      "ign_id": "462976",
       "indicador": "magellan_dock",
       "type_slug": "13112",
       "nome": "Eastern Environmental Observatory",
@@ -1429,7 +1353,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462832:13112",
-      "ign_id": "462832",
       "indicador": "magellan_dock",
       "type_slug": "13112",
       "nome": "F2 South Distribution Center",
@@ -1444,7 +1367,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462841:13112",
-      "ign_id": "462841",
       "indicador": "magellan_dock",
       "type_slug": "13112",
       "nome": "F5 East Distribution Center",
@@ -1459,7 +1381,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462959:13112",
-      "ign_id": "462959",
       "indicador": "magellan_dock",
       "type_slug": "13112",
       "nome": "F7 North Distribution Center",
@@ -1474,7 +1395,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462834:13112",
-      "ign_id": "462834",
       "indicador": "magellan_dock",
       "type_slug": "13112",
       "nome": "Heartman's Lab",
@@ -1489,7 +1409,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462831:13112",
-      "ign_id": "462831",
       "indicador": "magellan_dock",
       "type_slug": "13112",
       "nome": "Northern Environmental Observatory",
@@ -1504,7 +1423,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462823:13112",
-      "ign_id": "462823",
       "indicador": "magellan_dock",
       "type_slug": "13112",
       "nome": "Plate Gate",
@@ -1519,7 +1437,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462828:13112",
-      "ign_id": "462828",
       "indicador": "magellan_dock",
       "type_slug": "13112",
       "nome": "Rainbow Valley",
@@ -1534,7 +1451,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462961:13112",
-      "ign_id": "462961",
       "indicador": "magellan_dock",
       "type_slug": "13112",
       "nome": "South Fort Knot",
@@ -1549,7 +1465,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462960:13112",
-      "ign_id": "462960",
       "indicador": "magellan_dock",
       "type_slug": "13112",
       "nome": "Southern Environmental Observatory",
@@ -1564,7 +1479,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462958:13112",
-      "ign_id": "462958",
       "indicador": "magellan_dock",
       "type_slug": "13112",
       "nome": "Terminal Fort Knot (F8)",
@@ -1579,7 +1493,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462978:13112",
-      "ign_id": "462978",
       "indicador": "magellan_dock",
       "type_slug": "13112",
       "nome": "The Adventurer",
@@ -1594,7 +1507,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462836:13112",
-      "ign_id": "462836",
       "indicador": "magellan_dock",
       "type_slug": "13112",
       "nome": "The Chronobiologist",
@@ -1609,7 +1521,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462838:13112",
-      "ign_id": "462838",
       "indicador": "magellan_dock",
       "type_slug": "13112",
       "nome": "The Data Scientist",
@@ -1624,7 +1535,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462833:13112",
-      "ign_id": "462833",
       "indicador": "magellan_dock",
       "type_slug": "13112",
       "nome": "The Dowser",
@@ -1639,7 +1549,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462824:13112",
-      "ign_id": "462824",
       "indicador": "magellan_dock",
       "type_slug": "13112",
       "nome": "The Government's Base",
@@ -1654,7 +1563,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462840:13112",
-      "ign_id": "462840",
       "indicador": "magellan_dock",
       "type_slug": "13112",
       "nome": "The Mechanic",
@@ -1669,7 +1577,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462830:13112",
-      "ign_id": "462830",
       "indicador": "magellan_dock",
       "type_slug": "13112",
       "nome": "The Metagenomicist",
@@ -1684,7 +1591,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462839:13112",
-      "ign_id": "462839",
       "indicador": "magellan_dock",
       "type_slug": "13112",
       "nome": "The Motherhood",
@@ -1699,7 +1605,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462827:13112",
-      "ign_id": "462827",
       "indicador": "magellan_dock",
       "type_slug": "13112",
       "nome": "The Musician",
@@ -1714,7 +1619,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462977:13112",
-      "ign_id": "462977",
       "indicador": "magellan_dock",
       "type_slug": "13112",
       "nome": "The Phantom Smith",
@@ -1729,7 +1633,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462835:13112",
-      "ign_id": "462835",
       "indicador": "magellan_dock",
       "type_slug": "13112",
       "nome": "The Pizza Chef",
@@ -1744,7 +1647,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462826:13112",
-      "ign_id": "462826",
       "indicador": "magellan_dock",
       "type_slug": "13112",
       "nome": "West Fort Knot (F1)",
@@ -1759,7 +1661,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462825:13112",
-      "ign_id": "462825",
       "indicador": "magellan_dock",
       "type_slug": "13112",
       "nome": "Western Environmental Observatory",
@@ -1774,7 +1675,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462816:13090",
-      "ign_id": "462816",
       "indicador": "bt_territory",
       "type_slug": "13090",
       "nome": "BT Area Near the Chronobiologist: Southeast",
@@ -1789,7 +1689,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462806:13090",
-      "ign_id": "462806",
       "indicador": "bt_territory",
       "type_slug": "13090",
       "nome": "BT Area North of F6",
@@ -1804,7 +1703,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462791:13090",
-      "ign_id": "462791",
       "indicador": "bt_territory",
       "type_slug": "13090",
       "nome": "BT Area North of the F5 East Distribution Center",
@@ -1819,7 +1717,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462660:13090",
-      "ign_id": "462660",
       "indicador": "bt_territory",
       "type_slug": "13090",
       "nome": "BT Area North of the Plate Gate",
@@ -1834,7 +1731,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462954:13090",
-      "ign_id": "462954",
       "indicador": "bt_territory",
       "type_slug": "13090",
       "nome": "BT Area Northwest of F4",
@@ -1849,7 +1745,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462787:13090",
-      "ign_id": "462787",
       "indicador": "bt_territory",
       "type_slug": "13090",
       "nome": "BT Area Northwest of the Northern Environmental Observatory",
@@ -1864,7 +1759,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462941:13090",
-      "ign_id": "462941",
       "indicador": "bt_territory",
       "type_slug": "13090",
       "nome": "BT Area Northwest of the Pizza Chef",
@@ -1879,7 +1773,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462790:13090",
-      "ign_id": "462790",
       "indicador": "bt_territory",
       "type_slug": "13090",
       "nome": "BT Area South of the Metagenomicist",
@@ -1894,7 +1787,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462703:13090",
-      "ign_id": "462703",
       "indicador": "bt_territory",
       "type_slug": "13090",
       "nome": "BT Area West of the Lone Commander",
@@ -1909,7 +1801,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462781:13091",
-      "ign_id": "462781",
       "indicador": "enemy_territory",
       "type_slug": "13091",
       "nome": "Armed Survivalist Base East of the F2 South Distribution Center",
@@ -1924,7 +1815,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462820:13091",
-      "ign_id": "462820",
       "indicador": "enemy_territory",
       "type_slug": "13091",
       "nome": "Armed Survivalist Base South of Heartman's Lab",
@@ -1939,7 +1829,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462817:13091",
-      "ign_id": "462817",
       "indicador": "enemy_territory",
       "type_slug": "13091",
       "nome": "Armed Survivalist Base Southeast of the Phantom Smith",
@@ -1954,7 +1843,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462821:13091",
-      "ign_id": "462821",
       "indicador": "enemy_territory",
       "type_slug": "13091",
       "nome": "Armed Survivalist Base Southwest of the Motherhood",
@@ -1969,7 +1857,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462702:13091",
-      "ign_id": "462702",
       "indicador": "enemy_territory",
       "type_slug": "13091",
       "nome": "Brigand Base North of the Government's Base",
@@ -1984,7 +1871,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462716:13091",
-      "ign_id": "462716",
       "indicador": "enemy_territory",
       "type_slug": "13091",
       "nome": "Brigand Base Southeast of F1",
@@ -1999,7 +1885,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462747:13091",
-      "ign_id": "462747",
       "indicador": "enemy_territory",
       "type_slug": "13091",
       "nome": "Brigand Base West of the Northern Environmental Observatory",
@@ -2014,7 +1899,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462717:13096",
-      "ign_id": "462717",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "Brigand Base Southeast of F1: Southwestern Area",
@@ -2029,7 +1913,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462948:13096",
-      "ign_id": "462948",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "Bushfire Zone",
@@ -2044,7 +1927,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462751:13096",
-      "ign_id": "462751",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "Cape Fort River",
@@ -2059,7 +1941,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462735:13096",
-      "ign_id": "462735",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "Causeway Cay",
@@ -2074,7 +1955,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462815:13096",
-      "ign_id": "462815",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "Central Highlands: Eastern Area",
@@ -2089,7 +1969,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462789:13096",
-      "ign_id": "462789",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "Cliffside River",
@@ -2104,7 +1983,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462784:13096",
-      "ign_id": "462784",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "Cliffside River: Tributary",
@@ -2119,7 +1997,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462710:13096",
-      "ign_id": "462710",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "Desert River",
@@ -2134,7 +2011,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462951:13096",
-      "ign_id": "462951",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "East River",
@@ -2149,7 +2025,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462744:13096",
-      "ign_id": "462744",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "Firehawk's Valley",
@@ -2164,7 +2039,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462792:13096",
-      "ign_id": "462792",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "Giant Tar Lake",
@@ -2179,7 +2053,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462799:13096",
-      "ign_id": "462799",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "Great Crater Cliffs: Southern Area",
@@ -2194,7 +2067,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462813:13096",
-      "ign_id": "462813",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "Icy Mountain Trail",
@@ -2209,7 +2081,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462945:13096",
-      "ign_id": "462945",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "North Edge Ridge: Southeastern Area",
@@ -2224,7 +2095,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462946:13096",
-      "ign_id": "462946",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "North Edge Ridge: Southern Area",
@@ -2239,7 +2109,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462942:13096",
-      "ign_id": "462942",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "North Edge River",
@@ -2254,7 +2123,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462775:13096",
-      "ign_id": "462775",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "Northern Desert",
@@ -2269,7 +2137,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462953:13096",
-      "ign_id": "462953",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "Northern Desert: Southern Area",
@@ -2284,7 +2151,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462741:13096",
-      "ign_id": "462741",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "Northwest Coast",
@@ -2299,7 +2165,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462950:13096",
-      "ign_id": "462950",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "Pillar Rocks",
@@ -2314,7 +2179,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462949:13096",
-      "ign_id": "462949",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "Pillar Rocks: Southern Area",
@@ -2329,7 +2193,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462970:13096",
-      "ign_id": "462970",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "Pincer Rivers",
@@ -2344,7 +2207,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462788:13096",
-      "ign_id": "462788",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "Pitchfork River",
@@ -2359,7 +2221,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462746:13096",
-      "ign_id": "462746",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "Rampart Rocks",
@@ -2374,7 +2235,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462705:13096",
-      "ign_id": "462705",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "Red Mist Cliffs: Northwestern Area",
@@ -2389,7 +2249,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462704:13096",
-      "ign_id": "462704",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "Red Mist Cliffs: Southern Area",
@@ -2404,7 +2263,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462661:13096",
-      "ign_id": "462661",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "Red River",
@@ -2419,7 +2277,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462743:13096",
-      "ign_id": "462743",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "Scarlet Canyon",
@@ -2434,7 +2291,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462966:13096",
-      "ign_id": "462966",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "South Edge River",
@@ -2449,7 +2305,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462742:13096",
-      "ign_id": "462742",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "Twin Creeks",
@@ -2464,7 +2319,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462814:13096",
-      "ign_id": "462814",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "Warrigal Cliff",
@@ -2479,7 +2333,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462723:13096",
-      "ign_id": "462723",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "West River",
@@ -2494,7 +2347,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462730:13096",
-      "ign_id": "462730",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "West River/Upstream",
@@ -2509,7 +2361,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462805:13096",
-      "ign_id": "462805",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "White River",
@@ -2524,7 +2375,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462734:13096",
-      "ign_id": "462734",
       "indicador": "warning",
       "type_slug": "13096",
       "nome": "Windy Plateau",
@@ -2539,7 +2389,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462912:13116",
-      "ign_id": "462912",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "009 - Deliver the Chiral Decontaminator to the Government's Base",
@@ -2554,7 +2403,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462917:13116",
-      "ign_id": "462917",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "010 - Liberate the Western Environmental Observatory From the Brigands",
@@ -2569,7 +2417,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462919:13116",
-      "ign_id": "462919",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "011 - Destroy Communications Disruptor and Deliver Mysterious Recording to Musician",
@@ -2584,7 +2431,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462921:13116",
-      "ign_id": "462921",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "012 - Investigate the Unusual Tar Currents Near F1",
@@ -2599,7 +2445,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462922:13116",
-      "ign_id": "462922",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "013 - Restore the Monorail and Deliver Special Alloys to F1",
@@ -2614,7 +2459,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462926:13116",
-      "ign_id": "462926",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "014 - Deliver All Terraforming Equipment to Rainbow Valley",
@@ -2629,7 +2473,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462927:13116",
-      "ign_id": "462927",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "015 - Deliver Test Subject Kangaroo to Animal Shelter",
@@ -2644,7 +2487,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462928:13116",
-      "ign_id": "462928",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "016 - Deliver Aid Packages to Northern Environmental Observatory",
@@ -2659,7 +2501,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462929:13116",
-      "ign_id": "462929",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "017 - Escape the Strange Realm",
@@ -2674,7 +2515,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462930:13116",
-      "ign_id": "462930",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "018 - Recover Weapon Sets and Burrowing Bombs Stolen by Brigands",
@@ -2689,7 +2529,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462983:13116",
-      "ign_id": "462983",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "019 - Deliver Necrobiotes to F2 South Distribution Center",
@@ -2704,7 +2543,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463013:13116",
-      "ign_id": "463013",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "020 - Deliver Aid Packages and Chiral Printer Parts to F1",
@@ -2719,7 +2557,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463014:13116",
-      "ign_id": "463014",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "021 - Rescue Dowser's Friend From the Armed Survivalists",
@@ -2734,7 +2571,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463015:13116",
-      "ign_id": "463015",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "022 - Search for Tomorrow",
@@ -2749,7 +2585,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463016:13116",
-      "ign_id": "463016",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "023 - Deliver Tar Magnetite to Heartman's Lab",
@@ -2764,7 +2599,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463017:13116",
-      "ign_id": "463017",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "024 - Deliver Beach Yeast to the Pizza Chef",
@@ -2779,7 +2613,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463018:13116",
-      "ign_id": "463018",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "025 - Deliver Piping Hot Pizza to the Data Scientist",
@@ -2794,7 +2627,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463019:13116",
-      "ign_id": "463019",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "026 - Recover Old BB Pod From Armed Survivalists Base",
@@ -2809,7 +2641,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463021:13116",
-      "ign_id": "463021",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "027 - Deliver All Tar Dissolvent to the DHV Magellan",
@@ -2824,7 +2655,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463023:13116",
-      "ign_id": "463023",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "028 - Extract Weapons Fabricators Data Using Ring Terminal Expansion",
@@ -2839,7 +2669,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463024:13116",
-      "ign_id": "463024",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "029 - Recover the Coffin From Armed Survivalists Base",
@@ -2854,7 +2683,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463026:13116",
-      "ign_id": "463026",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "030 - Deliver All Prototype Life Support Systems to F4",
@@ -2869,7 +2697,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463027:13116",
-      "ign_id": "463027",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "031 - Escape From the Strange Realm",
@@ -2884,7 +2711,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463028:13116",
-      "ign_id": "463028",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "032 - Deliver the Cryptobiote Variants to the Chronobiologist",
@@ -2899,7 +2725,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463029:13116",
-      "ign_id": "463029",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "033 - Deliver Timefall-Resistant Emu to the Metagenomicist",
@@ -2914,7 +2739,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463030:13116",
-      "ign_id": "463030",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "035 - Deliver Chiral Microbes to F5 East Distribution Center",
@@ -2929,7 +2753,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463031:13116",
-      "ign_id": "463031",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "035 - Extract Data From Mech Fabricators Using Ring Terminal",
@@ -2944,7 +2767,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463032:13116",
-      "ign_id": "463032",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "036 - Cross Snowy Peaks to Deliver Meteorite to Adventurer",
@@ -2959,7 +2781,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463033:13116",
-      "ign_id": "463033",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "037 - Rescue the Adventurer From the Snowy Mountains",
@@ -2974,7 +2795,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463034:13116",
-      "ign_id": "463034",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "038 - Deliver Chiral Decontaminators and Sedatives to Eastern Environmental Observatory",
@@ -2989,7 +2809,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463035:13116",
-      "ign_id": "463035",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "039 - Destroy the Giant Ghost Mech",
@@ -3004,7 +2823,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463175:13116",
-      "ign_id": "463175",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "040 - Recover All Stranded Cargo",
@@ -3019,7 +2837,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463176:13116",
-      "ign_id": "463176",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "041 - Deliver the Chiral Field Controller Prototypes to F6",
@@ -3034,7 +2851,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463177:13116",
-      "ign_id": "463177",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "042 - Deliver Chiral Cyclotron Parts and Special Materials to DHV Magellan",
@@ -3049,7 +2865,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463178:13116",
-      "ign_id": "463178",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "043 - Destroy the Chiral Jammers Threat to Southern Environmental Observatory",
@@ -3064,7 +2879,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463179:13116",
-      "ign_id": "463179",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "044 - Deliver Network Stabilizer to F7 North Distribution Center",
@@ -3079,7 +2893,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463180:13116",
-      "ign_id": "463180",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "045 - Return From the Strange Realm",
@@ -3094,7 +2907,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463181:13116",
-      "ign_id": "463181",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "046 - Deliver the Drawbridge Terminal Unit to F8",
@@ -3109,7 +2921,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463182:13116",
-      "ign_id": "463182",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "047 - Find Item With a Deep Connection to Higgs",
@@ -3124,7 +2935,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463183:13116",
-      "ign_id": "463183",
       "indicador": "main_order",
       "type_slug": "13116",
       "nome": "048 - Defeat Higgs and Save Tomorrow",
@@ -3139,7 +2949,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462911:13117",
-      "ign_id": "462911",
       "indicador": "sub_order",
       "type_slug": "13117",
       "nome": "100 - [Breakable Cargo] Deliver the Dismantled Rifle to the Lone Commander",
@@ -3154,7 +2963,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462913:13117",
-      "ign_id": "462913",
       "indicador": "sub_order",
       "type_slug": "13117",
       "nome": "101 - Recover the Mementos from the BT Area",
@@ -3169,7 +2977,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462914:13117",
-      "ign_id": "462914",
       "indicador": "sub_order",
       "type_slug": "13117",
       "nome": "102 - Recover All Brigand's Reconnaissance Equipment",
@@ -3184,7 +2991,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462915:13117",
-      "ign_id": "462915",
       "indicador": "sub_order",
       "type_slug": "13117",
       "nome": "103 - [Breakable Cargo] Recover the Stolen Record Collection",
@@ -3199,7 +3005,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462916:13117",
-      "ign_id": "462916",
       "indicador": "sub_order",
       "type_slug": "13117",
       "nome": "104 - Restore Smoke Hill Mine",
@@ -3214,7 +3019,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463036:13117",
-      "ign_id": "463036",
       "indicador": "sub_order",
       "type_slug": "13117",
       "nome": "105 - [Keep Flat/Express] Deliver a Piping Hot Pepperoni Pizza to the Architect",
@@ -3229,7 +3033,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463037:13117",
-      "ign_id": "463037",
       "indicador": "sub_order",
       "type_slug": "13117",
       "nome": "106 - Recover the Ghost Mech Cargo from the Weapons Factory",
@@ -3244,7 +3047,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463043:13117",
-      "ign_id": "463043",
       "indicador": "sub_order",
       "type_slug": "13117",
       "nome": "107 - Recover One or More Empty Pizza Containers from the Armed Survivalist's Base",
@@ -3259,7 +3061,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463044:13117",
-      "ign_id": "463044",
       "indicador": "sub_order",
       "type_slug": "13117",
       "nome": "107 - Recover One or More Empty Pizza Containers from the Armed Survivalist's Base",
@@ -3274,7 +3075,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463040:13117",
-      "ign_id": "463040",
       "indicador": "sub_order",
       "type_slug": "13117",
       "nome": "108 - Deliver Dog Mech Sam Rescued to the Animal Shelter",
@@ -3289,7 +3089,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463041:13117",
-      "ign_id": "463041",
       "indicador": "sub_order",
       "type_slug": "13117",
       "nome": "109 - [Breakeable Cargo] Deliver Proof of an Attack to the Ghost Hunter",
@@ -3304,7 +3103,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463042:13117",
-      "ign_id": "463042",
       "indicador": "sub_order",
       "type_slug": "13117",
       "nome": "109 - [Breakeable Cargo] Deliver Proof of an Attack to the Ghost Hunter",
@@ -3319,7 +3117,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462984:13117",
-      "ign_id": "462984",
       "indicador": "sub_order",
       "type_slug": "13117",
       "nome": "110 - [Elimination] Uncover the Identity of the Headless Riders and Remove the Threat",
@@ -3334,7 +3131,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463045:13117",
-      "ign_id": "463045",
       "indicador": "sub_order",
       "type_slug": "13117",
       "nome": "115 - Deliver the Emu Sam Rescued to the Animal Shelter",
@@ -3349,7 +3145,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462979:13117",
-      "ign_id": "462979",
       "indicador": "sub_order",
       "type_slug": "13117",
       "nome": "123 - [Breakable Cargo] Recover all the Chiral Sculptures from their inaccessible locations",
@@ -3364,7 +3159,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:464335:13105",
-      "ign_id": "464335",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto Paver AUS-HIGHWAY-06-01",
@@ -3379,7 +3173,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462721:13105",
-      "ign_id": "462721",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-01-01",
@@ -3394,7 +3187,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462720:13105",
-      "ign_id": "462720",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-01-02",
@@ -3409,7 +3201,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462711:13105",
-      "ign_id": "462711",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-01-03",
@@ -3424,7 +3215,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462707:13105",
-      "ign_id": "462707",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-01-04",
@@ -3439,7 +3229,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462712:13105",
-      "ign_id": "462712",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-01-05",
@@ -3454,7 +3243,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462713:13105",
-      "ign_id": "462713",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-01-06",
@@ -3469,7 +3257,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462714:13105",
-      "ign_id": "462714",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-01-07",
@@ -3484,7 +3271,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462715:13105",
-      "ign_id": "462715",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-01-08",
@@ -3499,7 +3285,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462939:13105",
-      "ign_id": "462939",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-01-09",
@@ -3514,7 +3299,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462940:13105",
-      "ign_id": "462940",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-01-10",
@@ -3529,7 +3313,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462797:13105",
-      "ign_id": "462797",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-01-11",
@@ -3544,7 +3327,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462724:13105",
-      "ign_id": "462724",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-02-01",
@@ -3559,7 +3341,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462727:13105",
-      "ign_id": "462727",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-02-02",
@@ -3574,7 +3355,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462729:13105",
-      "ign_id": "462729",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-02-03",
@@ -3589,7 +3369,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462731:13105",
-      "ign_id": "462731",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-02-04",
@@ -3604,7 +3383,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462732:13105",
-      "ign_id": "462732",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-02-05",
@@ -3619,7 +3397,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462733:13105",
-      "ign_id": "462733",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-02-06",
@@ -3634,7 +3411,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463401:13105",
-      "ign_id": "463401",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-02-07",
@@ -3649,7 +3425,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463948:13105",
-      "ign_id": "463948",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-02-08",
@@ -3664,7 +3439,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462748:13105",
-      "ign_id": "462748",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-02-09",
@@ -3679,7 +3453,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462785:13105",
-      "ign_id": "462785",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-02-10",
@@ -3694,7 +3467,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462783:13105",
-      "ign_id": "462783",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-02-11",
@@ -3709,7 +3481,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462752:13105",
-      "ign_id": "462752",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-03-01",
@@ -3724,7 +3495,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462753:13105",
-      "ign_id": "462753",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-03-02",
@@ -3739,7 +3509,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462754:13105",
-      "ign_id": "462754",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-03-03",
@@ -3754,7 +3523,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462755:13105",
-      "ign_id": "462755",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-03-04",
@@ -3769,7 +3537,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:463047:13105",
-      "ign_id": "463047",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-Highway-03-05",
@@ -3784,7 +3551,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462756:13105",
-      "ign_id": "462756",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-03-06",
@@ -3799,7 +3565,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462757:13105",
-      "ign_id": "462757",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-03-07",
@@ -3814,7 +3579,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462758:13105",
-      "ign_id": "462758",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-03-08",
@@ -3829,7 +3593,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462759:13105",
-      "ign_id": "462759",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-03-09",
@@ -3844,7 +3607,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462760:13105",
-      "ign_id": "462760",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-03-10",
@@ -3859,7 +3621,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462761:13105",
-      "ign_id": "462761",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-03-11",
@@ -3874,7 +3635,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462762:13105",
-      "ign_id": "462762",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-03-12",
@@ -3889,7 +3649,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462763:13105",
-      "ign_id": "462763",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-03-13",
@@ -3904,7 +3663,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462764:13105",
-      "ign_id": "462764",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-03-14",
@@ -3919,7 +3677,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462773:13105",
-      "ign_id": "462773",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-04-01",
@@ -3934,7 +3691,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462774:13105",
-      "ign_id": "462774",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-04-02",
@@ -3949,7 +3705,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462772:13105",
-      "ign_id": "462772",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-04-03",
@@ -3964,7 +3719,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462771:13105",
-      "ign_id": "462771",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-04-04",
@@ -3979,7 +3733,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462770:13105",
-      "ign_id": "462770",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-04-05",
@@ -3994,7 +3747,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462973:13105",
-      "ign_id": "462973",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-05-01",
@@ -4009,7 +3761,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462971:13105",
-      "ign_id": "462971",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-05-02",
@@ -4024,7 +3775,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:464337:13105",
-      "ign_id": "464337",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-05-03",
@@ -4039,7 +3789,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462812:13105",
-      "ign_id": "462812",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-05-04",
@@ -4054,7 +3803,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462969:13105",
-      "ign_id": "462969",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-05-05",
@@ -4069,7 +3817,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462808:13105",
-      "ign_id": "462808",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-05-06",
@@ -4084,7 +3831,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462968:13105",
-      "ign_id": "462968",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-05-07",
@@ -4099,7 +3845,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:464334:13105",
-      "ign_id": "464334",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-06-02",
@@ -4114,7 +3859,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:464333:13105",
-      "ign_id": "464333",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-06-03",
@@ -4129,7 +3873,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:464332:13105",
-      "ign_id": "464332",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-06-04",
@@ -4144,7 +3887,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462803:13105",
-      "ign_id": "462803",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-06-05",
@@ -4159,7 +3901,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462955:13105",
-      "ign_id": "462955",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-06-06",
@@ -4174,7 +3915,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:464336:13105",
-      "ign_id": "464336",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-07-01",
@@ -4189,7 +3929,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:467547:13105",
-      "ign_id": "467547",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-Highway-07-02",
@@ -4204,7 +3943,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:467548:13105",
-      "ign_id": "467548",
       "indicador": "auto_paver",
       "type_slug": "13105",
       "nome": "Auto-Paver AUS-HIGHWAY-07-03",
@@ -4219,7 +3957,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462769:13108",
-      "ign_id": "462769",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-EC01-01",
@@ -4234,7 +3971,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462768:13108",
-      "ign_id": "462768",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-EC01-02",
@@ -4249,7 +3985,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462767:13108",
-      "ign_id": "462767",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-EC01-03",
@@ -4264,7 +3999,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462766:13108",
-      "ign_id": "462766",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-EC01-04",
@@ -4279,7 +4013,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462765:13108",
-      "ign_id": "462765",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-EC01-05",
@@ -4294,7 +4027,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462796:13108",
-      "ign_id": "462796",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-EC02-01",
@@ -4309,7 +4041,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462972:13108",
-      "ign_id": "462972",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-EC02-01",
@@ -4324,7 +4055,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462811:13108",
-      "ign_id": "462811",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-EC02-02",
@@ -4339,7 +4069,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462810:13108",
-      "ign_id": "462810",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-EC02-03",
@@ -4354,7 +4083,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462809:13108",
-      "ign_id": "462809",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-EC03-01",
@@ -4369,7 +4097,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462807:13108",
-      "ign_id": "462807",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-EC03-02",
@@ -4384,7 +4111,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462804:13108",
-      "ign_id": "462804",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-EC03-03",
@@ -4399,7 +4125,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462725:13108",
-      "ign_id": "462725",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-NW01-01",
@@ -4414,7 +4139,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462726:13108",
-      "ign_id": "462726",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-NW01-02",
@@ -4429,7 +4153,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462738:13108",
-      "ign_id": "462738",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-NW01-03",
@@ -4444,7 +4167,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462739:13108",
-      "ign_id": "462739",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-NW02-01",
@@ -4459,7 +4181,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462740:13108",
-      "ign_id": "462740",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-NW02-02",
@@ -4474,7 +4195,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462749:13108",
-      "ign_id": "462749",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-NW02-03",
@@ -4489,7 +4209,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462750:13108",
-      "ign_id": "462750",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-NW02-04",
@@ -4504,7 +4223,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462780:13108",
-      "ign_id": "462780",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-NW03-01",
@@ -4519,7 +4237,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462779:13108",
-      "ign_id": "462779",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-NW03-02",
@@ -4534,7 +4251,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462778:13108",
-      "ign_id": "462778",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-NW03-03",
@@ -4549,7 +4265,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462777:13108",
-      "ign_id": "462777",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-NW03-04",
@@ -4564,7 +4279,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462776:13108",
-      "ign_id": "462776",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-NW03-05",
@@ -4579,7 +4293,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462967:13108",
-      "ign_id": "462967",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-TC01-01",
@@ -4594,7 +4307,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462802:13108",
-      "ign_id": "462802",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-TC01-02",
@@ -4609,7 +4321,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462801:13108",
-      "ign_id": "462801",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-TC01-03",
@@ -4624,7 +4335,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462800:13108",
-      "ign_id": "462800",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-TC01-04",
@@ -4639,7 +4349,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462798:13108",
-      "ign_id": "462798",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-TC01-05",
@@ -4654,7 +4363,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:464331:13108",
-      "ign_id": "464331",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "TRACKLAYER AUS-RAIL-TC02-02",
@@ -4669,7 +4377,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462795:13108",
-      "ign_id": "462795",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-TC02-03",
@@ -4684,7 +4391,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462794:13108",
-      "ign_id": "462794",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-TC02-04",
@@ -4699,7 +4405,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:462793:13108",
-      "ign_id": "462793",
       "indicador": "tracklayer",
       "type_slug": "13108",
       "nome": "Tracklayer AUS-RAIL-TC02-05",
@@ -4714,7 +4419,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:561360:13106",
-      "ign_id": "561360",
       "indicador": "miscellaneous",
       "type_slug": "13106",
       "nome": "Albino Kangaroo",
@@ -4729,7 +4433,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:942623:13106",
-      "ign_id": "942623",
       "indicador": "miscellaneous",
       "type_slug": "13106",
       "nome": "Albino Koala",
@@ -4744,7 +4447,6 @@
     },
     {
       "id": "death-stranding-2-on-the-beach:australia:467549:13106",
-      "ign_id": "467549",
       "indicador": "miscellaneous",
       "type_slug": "13106",
       "nome": "Albino Lyrebird",

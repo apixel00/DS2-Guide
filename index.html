@@ -587,30 +587,52 @@
     }
 
     .map-pin.done {
-      opacity: 0.45;
-      filter: saturate(0.45) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+      opacity: 1;
+      /* Recolor the sprite to vivid green while keeping the icon shape recognizable */
+      filter:
+        brightness(0) saturate(100%)
+        invert(64%) sepia(93%) saturate(1352%) hue-rotate(88deg) brightness(101%) contrast(101%)
+        drop-shadow(0 0 1.5px #ffffff)
+        drop-shadow(0 0 7px rgba(34, 255, 102, 0.95))
+        drop-shadow(0 3px 4px rgba(0, 0, 0, 0.75));
     }
 
     .map-pin.done:hover {
-      opacity: 0.9;
+      opacity: 1;
+      filter:
+        brightness(0) saturate(100%)
+        invert(72%) sepia(80%) saturate(1200%) hue-rotate(84deg) brightness(108%) contrast(101%)
+        drop-shadow(0 0 1.5px #ffffff)
+        drop-shadow(0 0 11px rgba(74, 255, 130, 1))
+        drop-shadow(0 3px 4px rgba(0, 0, 0, 0.75));
     }
 
     .map-pin.done::after {
       content: "✓";
       position: absolute;
-      top: -4px;
-      right: -4px;
-      width: 24px;
-      height: 24px;
+      top: -6px;
+      right: -6px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
-      background: var(--green);
-      color: #052e16;
+      background: #16a34a;
+      color: #ffffff;
       font-weight: 900;
-      font-size: 16px;
-      line-height: 24px;
+      font-size: 17px;
+      line-height: 22px;
       text-align: center;
-      border: 2px solid #090d14;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 8px rgba(34, 255, 102, 0.9), 0 2px 5px rgba(0, 0, 0, 0.7);
+    }
+
+    .map-pin.done.selected {
+      opacity: 1 !important;
+      filter:
+        brightness(0) saturate(100%)
+        invert(64%) sepia(93%) saturate(1352%) hue-rotate(88deg) brightness(101%) contrast(101%)
+        drop-shadow(0 0 2px #ffffff)
+        drop-shadow(0 0 8px rgba(56, 189, 248, 1))
+        drop-shadow(0 0 14px rgba(34, 255, 102, 0.95));
     }
 
     .map-pin.selected {
@@ -893,20 +915,6 @@
       color: #86efac;
     }
 
-    .ign-link {
-      font-size: 12px;
-      color: var(--cyan);
-      text-decoration: none;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #0b101b;
-      white-space: nowrap;
-    }
-
-    .ign-link:hover {
-      border-color: var(--cyan);
-    }
 
     /* Loading overlay */
     .map-loading {
@@ -1418,17 +1426,128 @@
       white-space: nowrap;
     }
 
-    .pop-meta .ign-link {
-      margin-left: auto;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      font-size: 11.5px;
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
 
     .marker-popover .info-desc {
       margin: 8px 0 0;
       font-size: 12px;
+    }
+
+    /* ===== Hover tooltip balloons for progress buttons ===== */
+    .btn-tip {
+      position: fixed;
+      z-index: 120;
+      width: 270px;
+      max-width: calc(100vw - 16px);
+      background: #0d1422;
+      color: var(--text);
+      border: 1px solid rgba(229, 169, 60, 0.6);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-3px);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+      visibility: hidden;
+    }
+
+    .btn-tip.visible {
+      opacity: 1;
+      transform: translateY(0);
+      visibility: visible;
+    }
+
+    .btn-tip .btn-tip-title {
+      font-weight: 700;
+      color: #fcd37b;
+      margin-bottom: 3px;
+      font-size: 12.5px;
+    }
+
+    .btn-tip::before {
+      content: "";
+      position: absolute;
+      left: var(--tip-arrow-x, 24px);
+      width: 10px;
+      height: 10px;
+      background: #0d1422;
+      transform: rotate(45deg);
+    }
+
+    .btn-tip.arrow-top::before {
+      top: -6px;
+      border-left: 1px solid rgba(229, 169, 60, 0.6);
+      border-top: 1px solid rgba(229, 169, 60, 0.6);
+    }
+
+    .btn-tip.arrow-bottom::before {
+      bottom: -6px;
+      border-right: 1px solid rgba(229, 169, 60, 0.6);
+      border-bottom: 1px solid rgba(229, 169, 60, 0.6);
+    }
+
+    /* ===== Corner save-status indicator ===== */
+    .save-status {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      z-index: 24;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(16, 22, 34, 0.9);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 6px 12px 6px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: default;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+      white-space: nowrap;
+      outline: none;
+    }
+
+    .save-status:focus-visible { border-color: var(--cyan); }
+
+    .save-status .save-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #64748b;
+      flex-shrink: 0;
+    }
+
+    .save-status.saved .save-dot { background: var(--green); }
+
+    .save-status.flash {
+      color: #dcfce7;
+      border-color: #22c55e;
+      background: rgba(20, 83, 45, 0.92);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25), 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .save-status.flash .save-dot {
+      background: #4ade80;
+      animation: savePulse 0.9s ease-out infinite;
+    }
+
+    @keyframes savePulse {
+      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.8); }
+      100% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+    }
+
+    @media (max-width: 860px) {
+      .save-status {
+        bottom: 10px;
+        right: 10px;
+        font-size: 11px;
+        padding: 5px 10px 5px 8px;
+      }
     }
   </style>
 </head>
@@ -1457,9 +1576,9 @@
             <div class="progress-fill" id="progressFill"></div>
           </div>
           <div class="progress-actions">
-            <button class="icon-btn" id="btnExportJson" title="Exportar progresso em JSON">Exportar</button>
-            <button class="icon-btn" id="btnImportJson" title="Importar progresso de JSON">Importar</button>
-            <button class="icon-btn danger" id="btnClearAll" title="Limpar todos os checks">Limpar</button>
+            <button class="icon-btn" id="btnExportJson" data-tip-title="Exportar" data-tip="Baixa um arquivo .json com todos os seus checks atuais. Útil para guardar um backup ou levar seu progresso para outro navegador ou aparelho." aria-describedby="btnTip">Exportar</button>
+            <button class="icon-btn" id="btnImportJson" data-tip-title="Importar" data-tip="Carrega um arquivo .json exportado antes para restaurar seus marcadores concluídos neste navegador ou continuar de onde parou em outro dispositivo." aria-describedby="btnTip">Importar</button>
+            <button class="icon-btn danger" id="btnClearAll" data-tip-title="Limpar" data-tip="Desmarca todos os marcadores concluídos e zera o progresso salvo neste navegador (pede confirmação antes de apagar)." aria-describedby="btnTip">Limpar</button>
             <input type="file" id="importFileInput" accept="application/json,.json" class="hidden">
           </div>
         </div>
@@ -1486,10 +1605,8 @@
         </div>
 
         <div class="tree-toolbar">
-          <button class="icon-btn" id="btnExpandAll" title="Expandir todas as categorias">▾ Expandir tudo</button>
-          <button class="icon-btn" id="btnCollapseAll" title="Recolher todas as categorias">▸ Recolher tudo</button>
-          <button class="icon-btn" id="btnCatAll" title="Mostrar todas as categorias no mapa">Mostrar todas</button>
-          <button class="icon-btn" id="btnCatNone" title="Ocultar todas as categorias no mapa">Ocultar todas</button>
+          <button class="icon-btn" id="btnToggleExpand" title="Expandir ou recolher todas as categorias">⇕ Expandir/Recolher</button>
+          <button class="icon-btn" id="btnToggleVisibility" title="Mostrar ou ocultar todas as categorias no mapa">Mostrar/Ocultar</button>
         </div>
       </div>
 
@@ -1519,6 +1636,11 @@
 
       <div class="coords-bar" id="coordsBar">Cursor: X — px · Y — px</div>
 
+      <div class="save-status" id="saveStatus" tabindex="0" role="status" aria-live="polite" data-tip-title="Salvamento automático" data-tip="Seu progresso é salvo automaticamente no navegador sempre que você marca/desmarca um item, importa ou limpa os checks." aria-describedby="btnTip">
+        <span class="save-dot"></span>
+        <span id="saveStatusText">Sem alterações salvas</span>
+      </div>
+
       <!-- Selected marker popover balloon (anchored next to the pin) -->
       <section class="info-card marker-popover side-right" id="infoCard" role="dialog" aria-live="polite" aria-label="Marcador selecionado">
         <div class="pop-arrow" id="popArrow"></div>
@@ -1537,7 +1659,6 @@
         <div class="pop-meta">
           <span class="pop-chip" id="infoPx" title="Coordenada na imagem (px)"></span>
           <span class="pop-chip" id="infoCode" title="Indicador"></span>
-          <a class="ign-link" id="infoIgnLink" target="_blank" rel="noopener noreferrer">IGN ↗</a>
         </div>
         <div class="info-desc hidden" id="infoDesc"></div>
       </section>
@@ -1597,6 +1718,12 @@
     </div>
   </div>
 
+  <!-- Tooltip balloon for buttons -->
+  <div class="btn-tip arrow-top" id="btnTip" role="tooltip">
+    <div class="btn-tip-title" id="btnTipTitle"></div>
+    <div id="btnTipText"></div>
+  </div>
+
   <!-- Toast -->
   <div class="toast" id="toast"></div>
 
@@ -1607,6 +1734,7 @@
       "use strict";
 
       const STORAGE_KEY = "ds2_australia_completed_v1";
+      const LAST_SAVED_KEY = "ds2_australia_last_saved_v1";
       const DATA = window.DS2_MAP_DATA;
       if (!DATA || !Array.isArray(DATA.markers)) {
         alert("Erro: arquivo markers-data.js não foi carregado corretamente.");
@@ -1672,10 +1800,8 @@
       const importFileInput = document.getElementById("importFileInput");
 
       const markerListPanel = document.getElementById("markerListPanel");
-      const btnCatAll = document.getElementById("btnCatAll");
-      const btnCatNone = document.getElementById("btnCatNone");
-      const btnExpandAll = document.getElementById("btnExpandAll");
-      const btnCollapseAll = document.getElementById("btnCollapseAll");
+      const btnToggleExpand = document.getElementById("btnToggleExpand");
+      const btnToggleVisibility = document.getElementById("btnToggleVisibility");
 
       const searchInput = document.getElementById("searchInput");
       const btnClearSearch = document.getElementById("btnClearSearch");
@@ -1709,7 +1835,6 @@
       const popArrow = document.getElementById("popArrow");
       const infoDesc = document.getElementById("infoDesc");
       const btnInfoToggleDone = document.getElementById("btnInfoToggleDone");
-      const infoIgnLink = document.getElementById("infoIgnLink");
       const btnCloseInfo = document.getElementById("btnCloseInfo");
 
       const btnOpenTable = document.getElementById("btnOpenTable");
@@ -1751,9 +1876,64 @@
       function saveCompleted() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(completedSet)));
+          const now = new Date();
+          localStorage.setItem(LAST_SAVED_KEY, now.toISOString());
+          lastSavedAt = now;
+          flashSaveStatus();
         } catch (err) {
           console.warn("Falha ao salvar localStorage:", err);
         }
+      }
+
+      // ===== Save-status indicator =====
+      let lastSavedAt = loadLastSaved();
+      let saveFlashTimer = null;
+
+      function loadLastSaved() {
+        try {
+          const raw = localStorage.getItem(LAST_SAVED_KEY);
+          if (!raw) return null;
+          const d = new Date(raw);
+          return isNaN(d.getTime()) ? null : d;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function pad2(n) { return String(n).padStart(2, "0"); }
+
+      function formatSavedLabel(d) {
+        const now = new Date();
+        const sameDay = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+        const hm = pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+        if (sameDay) return "Salvo às " + hm + ":" + pad2(d.getSeconds());
+        return "Salvo em " + pad2(d.getDate()) + "/" + pad2(d.getMonth() + 1) + " às " + hm;
+      }
+
+      function renderSaveStatus() {
+        const el = document.getElementById("saveStatus");
+        const txt = document.getElementById("saveStatusText");
+        if (!el || !txt || el.classList.contains("flash")) return;
+        if (lastSavedAt) {
+          txt.textContent = formatSavedLabel(lastSavedAt);
+          el.classList.add("saved");
+        } else {
+          txt.textContent = completedSet.size ? "Progresso salvo" : "Sem alterações salvas";
+          el.classList.toggle("saved", completedSet.size > 0);
+        }
+      }
+
+      function flashSaveStatus() {
+        const el = document.getElementById("saveStatus");
+        const txt = document.getElementById("saveStatusText");
+        if (!el || !txt) return;
+        el.classList.add("flash", "saved");
+        txt.textContent = "✓ Salvo agora";
+        clearTimeout(saveFlashTimer);
+        saveFlashTimer = setTimeout(() => {
+          el.classList.remove("flash");
+          renderSaveStatus();
+        }, 2000);
       }
 
       let toastTimer = null;
@@ -1851,6 +2031,7 @@
       const treeFolderBySlug = Object.create(null);
       const treeItemById = Object.create(null);
       let filterActive = false; // search text or status filter active => auto-expand matching folders
+      let filterCollapsed = false; // user collapsed all folders while a search/filter is active
 
       function populateTableCategoryDropdown() {
         for (const c of DATA.categories) {
@@ -2009,7 +2190,8 @@
       }
 
       function isFolderExpanded(slug) {
-        return filterActive || expandedCategories.has(slug);
+        if (filterActive) return !filterCollapsed;
+        return expandedCategories.has(slug);
       }
 
       function toggleFolder(slug) {
@@ -2161,6 +2343,7 @@
 
         // Expand parent category folder in the sidebar tree
         expandedCategories.add(m.type_slug);
+        filterCollapsed = false;
 
         refreshAllViews();
         updateInfoCard(id);
@@ -2211,10 +2394,6 @@
         infoToggleBox.textContent = isDone ? "✓" : "";
         infoToggleLabel.textContent = isDone ? "✓ Concluído (clique para desmarcar)" : "Marcar como concluído";
         btnInfoToggleDone.title = isDone ? "Clique para desmarcar" : "Clique para marcar como concluído";
-
-        infoIgnLink.href = m.ign_id
-          ? "https://www.ign.com/maps/death-stranding-2-on-the-beach/australia?marker=" + encodeURIComponent(m.ign_id)
-          : DATA.source;
 
         infoCard.classList.add("visible");
         positionPopover();
@@ -2529,6 +2708,7 @@
       // Search & filters
       searchInput.addEventListener("input", () => {
         searchQuery = normalizeText(searchInput.value.trim());
+        filterCollapsed = false;
         btnClearSearch.classList.toggle("visible", searchInput.value.length > 0);
         refreshAllViews();
       });
@@ -2544,6 +2724,7 @@
       statusPillBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
           statusFilter = btn.dataset.status;
+          filterCollapsed = false;
           statusPillBtns.forEach((b) => b.classList.toggle("active", b === btn));
           refreshAllViews();
         });
@@ -2554,23 +2735,26 @@
         refreshAllViews();
       });
 
-      btnCatAll.addEventListener("click", () => {
-        for (const c of DATA.categories) activeCategories.add(c.slug);
-        refreshAllViews();
-      });
-
-      btnCatNone.addEventListener("click", () => {
+      // Mostrar/Ocultar: if any category is visible on the map -> hide all; if all hidden -> show all
+      btnToggleVisibility.addEventListener("click", () => {
+        const anyVisible = DATA.categories.some((c) => activeCategories.has(c.slug));
         activeCategories.clear();
+        if (!anyVisible) {
+          for (const c of DATA.categories) activeCategories.add(c.slug);
+        }
         refreshAllViews();
       });
 
-      btnExpandAll.addEventListener("click", () => {
-        for (const c of DATA.categories) expandedCategories.add(c.slug);
-        updateTreeVisibility();
-      });
-
-      btnCollapseAll.addEventListener("click", () => {
+      // Expandir/Recolher: if any category is expanded -> collapse all; if all collapsed -> expand all
+      btnToggleExpand.addEventListener("click", () => {
+        const anyExpanded = DATA.categories.some((c) => !treeFolderBySlug[c.slug].folder.classList.contains("hidden") && isFolderExpanded(c.slug));
         expandedCategories.clear();
+        if (filterActive) {
+          // While searching/filtering, folders are auto-expanded; allow collapsing them explicitly
+          filterCollapsed = anyExpanded;
+        } else if (!anyExpanded) {
+          for (const c of DATA.categories) expandedCategories.add(c.slug);
+        }
         updateTreeVisibility();
       });
 
@@ -2837,6 +3021,59 @@
           fitMapToViewport(true);
         }
       });
+
+      // ===== Tooltip balloons for Exportar / Importar / Limpar / save indicator =====
+      const btnTip = document.getElementById("btnTip");
+      const btnTipTitle = document.getElementById("btnTipTitle");
+      const btnTipText = document.getElementById("btnTipText");
+      let btnTipTarget = null;
+
+      function showBtnTip(target) {
+        const text = target.getAttribute("data-tip");
+        if (!text) return;
+        btnTipTarget = target;
+        btnTipTitle.textContent = target.getAttribute("data-tip-title") || "";
+        btnTipText.textContent = text;
+        btnTip.classList.remove("visible");
+        btnTip.style.left = "0px";
+        btnTip.style.top = "0px";
+        const r = target.getBoundingClientRect();
+        const tw = btnTip.offsetWidth;
+        const th = btnTip.offsetHeight;
+        const margin = 8;
+        let left = r.left + r.width / 2 - tw / 2;
+        left = Math.max(margin, Math.min(left, window.innerWidth - tw - margin));
+        let top = r.bottom + 9;
+        let below = true;
+        if (top + th > window.innerHeight - margin) {
+          top = r.top - th - 9;
+          below = false;
+        }
+        btnTip.style.left = Math.round(left) + "px";
+        btnTip.style.top = Math.round(top) + "px";
+        btnTip.classList.toggle("arrow-top", below);
+        btnTip.classList.toggle("arrow-bottom", !below);
+        const arrowX = Math.max(10, Math.min(r.left + r.width / 2 - left - 5, tw - 20));
+        btnTip.style.setProperty("--tip-arrow-x", Math.round(arrowX) + "px");
+        btnTip.classList.add("visible");
+      }
+
+      function hideBtnTip() {
+        btnTipTarget = null;
+        btnTip.classList.remove("visible");
+      }
+
+      document.querySelectorAll("[data-tip]").forEach((el) => {
+        el.addEventListener("mouseenter", () => showBtnTip(el));
+        el.addEventListener("mouseleave", hideBtnTip);
+        el.addEventListener("focus", () => showBtnTip(el));
+        el.addEventListener("blur", hideBtnTip);
+        el.addEventListener("click", hideBtnTip);
+      });
+      window.addEventListener("scroll", hideBtnTip, true);
+      window.addEventListener("resize", hideBtnTip);
+
+      renderSaveStatus();
 
       // Boot sequence
       populateTableCategoryDropdown();
