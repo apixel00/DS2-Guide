@@ -1126,6 +1126,310 @@
         display: none;
       }
     }
+
+    /* ===== Unified category folder tree ===== */
+    .tree-toolbar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
+    .tree-toolbar .icon-btn {
+      min-width: 0;
+      padding: 4px 6px;
+      font-size: 11px;
+      border-radius: 7px;
+    }
+
+    .tree-group {
+      margin-bottom: 10px;
+    }
+
+    .tree-group-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      margin: 6px 4px 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tree-group-title .tg-count {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      letter-spacing: 0;
+      color: var(--text-dim);
+    }
+
+    .tree-folder {
+      margin-bottom: 2px;
+      border-radius: 8px;
+    }
+
+    .tree-folder-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 7px 5px 3px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.12s, border-color 0.12s;
+    }
+
+    .tree-folder-head:hover {
+      background: var(--panel-2);
+      border-color: var(--border-soft);
+    }
+
+    .tree-folder.expanded > .tree-folder-head {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .tree-folder.map-hidden > .tree-folder-head .tree-cat-name,
+    .tree-folder.map-hidden > .tree-folder-head .sprite-mini {
+      opacity: 0.45;
+    }
+
+    .tree-chevron {
+      width: 22px;
+      height: 26px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 13px;
+      cursor: pointer;
+      border-radius: 5px;
+      padding: 0;
+    }
+
+    .tree-chevron:hover { color: var(--text); background: var(--panel-3); }
+
+    .tree-eye {
+      width: 28px;
+      height: 26px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #7dd3fc;
+      border-radius: 6px;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+    }
+
+    .tree-eye:hover { background: rgba(56, 189, 248, 0.2); }
+
+    .tree-eye.off {
+      background: #0b101b;
+      border-color: var(--border);
+      color: var(--text-dim);
+    }
+
+    .tree-eye svg { width: 16px; height: 16px; display: block; pointer-events: none; }
+
+    .tree-cat-name {
+      flex: 1;
+      min-width: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tree-cat-name .tree-off-tag {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-dim);
+      margin-left: 6px;
+    }
+
+    .tree-children {
+      position: relative;
+      margin: 2px 0 6px 14px;
+      padding-left: 12px;
+      border-left: 1px solid rgba(148, 163, 184, 0.22);
+    }
+
+    .tree-children .marker-item {
+      position: relative;
+      padding: 5px 8px;
+      margin-bottom: 2px;
+      gap: 8px;
+    }
+
+    .tree-children .marker-item::before {
+      content: "";
+      position: absolute;
+      left: -12px;
+      top: 50%;
+      width: 9px;
+      height: 1px;
+      background: rgba(148, 163, 184, 0.22);
+    }
+
+    .tree-children .item-name { font-size: 12.5px; }
+
+    .tree-empty {
+      padding: 2px 8px 4px;
+      font-size: 11.5px;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+
+    /* ===== Anchored marker popover balloon ===== */
+    .info-card.marker-popover {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: auto;
+      right: auto;
+      z-index: 27;
+      width: 292px;
+      max-width: calc(100% - 16px);
+      background: rgba(16, 22, 34, 0.97);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.3);
+      padding: 11px 12px 10px;
+      will-change: transform;
+    }
+
+    .marker-popover .pop-arrow {
+      position: absolute;
+      width: 13px;
+      height: 13px;
+      background: rgba(16, 22, 34, 0.97);
+      border-left: 1px solid rgba(56, 189, 248, 0.55);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.55);
+      top: 20px;
+      pointer-events: none;
+    }
+
+    .marker-popover.side-right .pop-arrow {
+      left: -7.5px;
+      transform: rotate(45deg);
+    }
+
+    .marker-popover.side-left .pop-arrow {
+      right: -7.5px;
+      left: auto;
+      transform: rotate(225deg);
+    }
+
+    .marker-popover.side-below .pop-arrow {
+      top: -7.5px;
+      bottom: auto;
+      transform: rotate(135deg);
+    }
+
+    .marker-popover.side-above .pop-arrow {
+      top: auto;
+      bottom: -7.5px;
+      left: auto;
+      transform: rotate(-45deg);
+    }
+
+    .marker-popover .done-toggle-btn { white-space: nowrap; }
+
+    .marker-popover .info-head {
+      gap: 9px;
+      margin-bottom: 9px;
+      align-items: center;
+    }
+
+    .marker-popover .sprite-card {
+      width: 27px;
+      height: 36px;
+    }
+
+    .marker-popover .info-name {
+      font-size: 14px;
+    }
+
+    .marker-popover .info-cat {
+      font-size: 11.5px;
+      margin-top: 2px;
+    }
+
+    .marker-popover .done-toggle-btn {
+      width: 100%;
+      padding: 9px 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .marker-popover .done-toggle-btn .dt-box {
+      width: 17px;
+      height: 17px;
+      border-radius: 4px;
+      border: 2px solid var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .marker-popover .done-toggle-btn.is-done {
+      background: rgba(34, 197, 94, 0.24);
+      border-color: var(--green);
+      color: #bbf7d0;
+      box-shadow: inset 0 0 0 1px rgba(34, 197, 94, 0.35);
+    }
+
+    .marker-popover .done-toggle-btn.is-done .dt-box {
+      background: var(--green);
+      border-color: var(--green);
+      color: #052e16;
+      font-weight: 900;
+    }
+
+    .pop-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .pop-meta .pop-chip {
+      background: #0b101b;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 2px 6px;
+      white-space: nowrap;
+    }
+
+    .pop-meta .ign-link {
+      margin-left: auto;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 11.5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .marker-popover .info-desc {
+      margin: 8px 0 0;
+      font-size: 12px;
+    }
   </style>
 </head>
 <body>
@@ -1161,13 +1465,7 @@
         </div>
       </div>
 
-      <div class="sidebar-tabs">
-        <button class="tab-btn active" data-tab="list">Marcadores</button>
-        <button class="tab-btn" data-tab="categories">Categorias (16)</button>
-      </div>
-
-      <!-- TAB: MARKER LIST -->
-      <div id="tabListControls" class="controls-block">
+      <div class="controls-block" id="treeControls">
         <div class="search-wrap">
           <input type="text" id="searchInput" class="search-input" placeholder="Buscar por nome, ordem, categoria..." autocomplete="off">
           <button id="btnClearSearch" class="search-clear" title="Limpar busca">×</button>
@@ -1186,18 +1484,16 @@
           </label>
           <span class="list-meta" id="visibleCount">297 itens</span>
         </div>
-      </div>
 
-      <div class="sidebar-body" id="markerListPanel"></div>
-
-      <!-- TAB: CATEGORIES -->
-      <div class="sidebar-body hidden" id="categoriesPanel">
-        <div class="cat-actions">
-          <button class="icon-btn" id="btnCatAll">Marcar todas</button>
-          <button class="icon-btn" id="btnCatNone">Desmarcar todas</button>
+        <div class="tree-toolbar">
+          <button class="icon-btn" id="btnExpandAll" title="Expandir todas as categorias">▾ Expandir tudo</button>
+          <button class="icon-btn" id="btnCollapseAll" title="Recolher todas as categorias">▸ Recolher tudo</button>
+          <button class="icon-btn" id="btnCatAll" title="Mostrar todas as categorias no mapa">Mostrar todas</button>
+          <button class="icon-btn" id="btnCatNone" title="Ocultar todas as categorias no mapa">Ocultar todas</button>
         </div>
-        <div id="categoriesContainer"></div>
       </div>
+
+      <div class="sidebar-body" id="markerListPanel" role="tree" aria-label="Categorias e marcadores"></div>
     </aside>
 
     <!-- MAIN MAP AREA -->
@@ -1223,8 +1519,9 @@
 
       <div class="coords-bar" id="coordsBar">Cursor: X — px · Y — px</div>
 
-      <!-- Selected Marker Info Card -->
-      <section class="info-card" id="infoCard" aria-live="polite">
+      <!-- Selected marker popover balloon (anchored next to the pin) -->
+      <section class="info-card marker-popover side-right" id="infoCard" role="dialog" aria-live="polite" aria-label="Marcador selecionado">
+        <div class="pop-arrow" id="popArrow"></div>
         <div class="info-head">
           <div class="sprite-card" id="infoSprite"></div>
           <div class="info-titles">
@@ -1233,29 +1530,16 @@
           </div>
           <button class="info-close" id="btnCloseInfo" title="Fechar (Esc)">×</button>
         </div>
-        <div class="info-grid">
-          <div class="info-chip">
-            <div class="info-chip-label">Coordenada (px)</div>
-            <div class="info-chip-val" id="infoPx"></div>
-          </div>
-          <div class="info-chip">
-            <div class="info-chip-label">Posição (%)</div>
-            <div class="info-chip-val" id="infoPct"></div>
-          </div>
-          <div class="info-chip">
-            <div class="info-chip-label">Indicador</div>
-            <div class="info-chip-val" id="infoCode"></div>
-          </div>
-          <div class="info-chip">
-            <div class="info-chip-label">Grupo</div>
-            <div class="info-chip-val" id="infoGroup"></div>
-          </div>
+        <button class="done-toggle-btn" id="btnInfoToggleDone" type="button" aria-pressed="false">
+          <span class="dt-box" id="infoToggleBox"></span>
+          <span id="infoToggleLabel">Marcar como concluído</span>
+        </button>
+        <div class="pop-meta">
+          <span class="pop-chip" id="infoPx" title="Coordenada na imagem (px)"></span>
+          <span class="pop-chip" id="infoCode" title="Indicador"></span>
+          <a class="ign-link" id="infoIgnLink" target="_blank" rel="noopener noreferrer">IGN ↗</a>
         </div>
         <div class="info-desc hidden" id="infoDesc"></div>
-        <div class="info-footer">
-          <button class="done-toggle-btn" id="btnInfoToggleDone"></button>
-          <a class="ign-link" id="infoIgnLink" target="_blank" rel="noopener noreferrer">Abrir na IGN ↗</a>
-        </div>
       </section>
 
       <div class="map-loading" id="mapLoading">
@@ -1387,13 +1671,11 @@
       const btnClearAll = document.getElementById("btnClearAll");
       const importFileInput = document.getElementById("importFileInput");
 
-      const tabBtns = document.querySelectorAll(".tab-btn");
-      const tabListControls = document.getElementById("tabListControls");
       const markerListPanel = document.getElementById("markerListPanel");
-      const categoriesPanel = document.getElementById("categoriesPanel");
-      const categoriesContainer = document.getElementById("categoriesContainer");
       const btnCatAll = document.getElementById("btnCatAll");
       const btnCatNone = document.getElementById("btnCatNone");
+      const btnExpandAll = document.getElementById("btnExpandAll");
+      const btnCollapseAll = document.getElementById("btnCollapseAll");
 
       const searchInput = document.getElementById("searchInput");
       const btnClearSearch = document.getElementById("btnClearSearch");
@@ -1421,9 +1703,10 @@
       const infoName = document.getElementById("infoName");
       const infoCat = document.getElementById("infoCat");
       const infoPx = document.getElementById("infoPx");
-      const infoPct = document.getElementById("infoPct");
       const infoCode = document.getElementById("infoCode");
-      const infoGroup = document.getElementById("infoGroup");
+      const infoToggleBox = document.getElementById("infoToggleBox");
+      const infoToggleLabel = document.getElementById("infoToggleLabel");
+      const popArrow = document.getElementById("popArrow");
       const infoDesc = document.getElementById("infoDesc");
       const btnInfoToggleDone = document.getElementById("btnInfoToggleDone");
       const infoIgnLink = document.getElementById("infoIgnLink");
@@ -1522,6 +1805,7 @@
           });
 
           btn.addEventListener("mouseenter", (e) => {
+            if (selectedId) return; // balloon is open: no hover tooltip on top of it
             ttTitle.textContent = m.nome;
             ttCat.textContent = m.categoria + (completedSet.has(m.id) ? " · Concluído ✓" : "");
             hoverTooltip.classList.add("visible");
@@ -1553,10 +1837,247 @@
         hoverTooltip.style.top = top + "px";
       }
 
-      // Filtering
+      // ===== Unified category folder tree =====
+      const EYE_ON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+      const EYE_OFF_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2"/><path d="M6.6 6.6C3.7 8.5 2 12 2 12s3.6 7 10 7a9.8 9.8 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+
+      const markersByCat = Object.create(null);
+      for (const c of DATA.categories) markersByCat[c.slug] = [];
+      for (const m of DATA.markers) {
+        if (markersByCat[m.type_slug]) markersByCat[m.type_slug].push(m);
+      }
+
+      const expandedCategories = new Set(); // folders opened by the user
+      const treeFolderBySlug = Object.create(null);
+      const treeItemById = Object.create(null);
+      let filterActive = false; // search text or status filter active => auto-expand matching folders
+
+      function populateTableCategoryDropdown() {
+        for (const c of DATA.categories) {
+          const opt = document.createElement("option");
+          opt.value = c.slug;
+          opt.textContent = c.name_pt + " (" + c.count + ")";
+          tableCatFilter.appendChild(opt);
+        }
+      }
+
+      function buildTreeUI() {
+        markerListPanel.innerHTML = "";
+        for (const groupName of DATA.groups) {
+          const cats = DATA.categories.filter((c) => c.group === groupName);
+          if (!cats.length) continue;
+
+          const groupDiv = document.createElement("div");
+          groupDiv.className = "tree-group";
+          groupDiv.dataset.group = groupName;
+
+          const title = document.createElement("div");
+          title.className = "tree-group-title";
+          const titleText = document.createElement("span");
+          titleText.textContent = groupName;
+          const titleCount = document.createElement("span");
+          titleCount.className = "tg-count";
+          titleCount.id = "groupCount_" + groupName;
+          title.appendChild(titleText);
+          title.appendChild(titleCount);
+          groupDiv.appendChild(title);
+
+          for (const c of cats) {
+            const folder = document.createElement("div");
+            folder.className = "tree-folder";
+            folder.dataset.slug = c.slug;
+            folder.setAttribute("role", "treeitem");
+
+            const head = document.createElement("div");
+            head.className = "tree-folder-head";
+            head.title = "Abrir/recolher " + c.name_pt;
+
+            const chev = document.createElement("button");
+            chev.type = "button";
+            chev.className = "tree-chevron";
+            chev.tabIndex = -1;
+            chev.setAttribute("aria-hidden", "true");
+
+            const eye = document.createElement("button");
+            eye.type = "button";
+            eye.className = "tree-eye";
+
+            const icon = document.createElement("span");
+            icon.className = "sprite-mini";
+            const bg = spriteBgPos(c, 21, 28);
+            icon.style.backgroundSize = bg.backgroundSize;
+            icon.style.backgroundPosition = bg.backgroundPosition;
+
+            const nameSpan = document.createElement("span");
+            nameSpan.className = "tree-cat-name";
+            nameSpan.textContent = c.name_pt;
+            const offTag = document.createElement("span");
+            offTag.className = "tree-off-tag hidden";
+            offTag.textContent = "(oculta no mapa)";
+            nameSpan.appendChild(offTag);
+
+            const countSpan = document.createElement("span");
+            countSpan.className = "cat-count";
+            countSpan.id = "catCount_" + c.slug;
+            countSpan.title = "Concluídos / total";
+            countSpan.textContent = "0/" + c.count;
+
+            head.appendChild(chev);
+            head.appendChild(eye);
+            head.appendChild(icon);
+            head.appendChild(nameSpan);
+            head.appendChild(countSpan);
+
+            const children = document.createElement("div");
+            children.className = "tree-children";
+            children.setAttribute("role", "group");
+
+            for (const m of markersByCat[c.slug]) {
+              const item = document.createElement("div");
+              item.className = "marker-item";
+              item.dataset.id = m.id;
+              item.setAttribute("role", "treeitem");
+
+              const cb = document.createElement("input");
+              cb.type = "checkbox";
+              cb.className = "item-check";
+              cb.title = "Marcar como concluído";
+              cb.setAttribute("aria-label", "Concluído: " + m.nome);
+              cb.addEventListener("click", (e) => e.stopPropagation());
+              cb.addEventListener("change", () => toggleCompleted(m.id));
+
+              const info = document.createElement("div");
+              info.className = "item-info";
+              const nm = document.createElement("div");
+              nm.className = "item-name";
+              nm.textContent = m.nome;
+              nm.title = m.nome;
+              const sub = document.createElement("div");
+              sub.className = "item-sub";
+              const codeSpan = document.createElement("span");
+              codeSpan.textContent = m.indicador;
+              const coordSpan = document.createElement("span");
+              coordSpan.className = "item-coords";
+              coordSpan.textContent = m.x_px + ", " + m.y_px;
+              sub.appendChild(codeSpan);
+              sub.appendChild(coordSpan);
+              info.appendChild(nm);
+              info.appendChild(sub);
+
+              item.appendChild(cb);
+              item.appendChild(info);
+
+              item.addEventListener("click", () => {
+                selectMarker(m.id, { panToMap: true, scrollList: false });
+                if (window.innerWidth <= 860) {
+                  sidebar.classList.add("collapsed");
+                }
+              });
+
+              children.appendChild(item);
+              treeItemById[m.id] = { el: item, cb: cb };
+            }
+
+            head.addEventListener("click", (e) => {
+              if (e.target.closest(".tree-eye")) return;
+              toggleFolder(c.slug);
+            });
+
+            eye.addEventListener("click", (e) => {
+              e.stopPropagation();
+              if (activeCategories.has(c.slug)) activeCategories.delete(c.slug);
+              else activeCategories.add(c.slug);
+              refreshAllViews();
+            });
+
+            folder.appendChild(head);
+            folder.appendChild(children);
+            groupDiv.appendChild(folder);
+
+            treeFolderBySlug[c.slug] = { folder: folder, head: head, chev: chev, eye: eye, offTag: offTag, children: children, cat: c };
+          }
+
+          markerListPanel.appendChild(groupDiv);
+        }
+
+        const empty = document.createElement("div");
+        empty.id = "treeEmptyMsg";
+        empty.className = "hidden";
+        empty.style.cssText = "padding:24px 12px;text-align:center;color:var(--text-muted);font-size:13px;";
+        empty.textContent = "Nenhum marcador encontrado com os filtros atuais.";
+        markerListPanel.appendChild(empty);
+      }
+
+      function isFolderExpanded(slug) {
+        return filterActive || expandedCategories.has(slug);
+      }
+
+      function toggleFolder(slug) {
+        if (filterActive) return; // while filtering, matching folders stay open
+        if (expandedCategories.has(slug)) expandedCategories.delete(slug);
+        else expandedCategories.add(slug);
+        updateTreeVisibility();
+      }
+
+      // Update tree rows in place (keeps scroll position and avoids rebuilding DOM)
+      function updateTreeVisibility() {
+        filterActive = !!searchQuery || statusFilter !== "all";
+        let shownList = 0;
+        const shownByGroup = Object.create(null);
+
+        for (const c of DATA.categories) {
+          const f = treeFolderBySlug[c.slug];
+          if (!f) continue;
+          let visibleChildren = 0;
+          for (const m of markersByCat[c.slug]) {
+            const t = treeItemById[m.id];
+            const isDone = completedSet.has(m.id);
+            const show = matchesFilters(m, false);
+            t.el.classList.toggle("hidden", !show);
+            t.el.classList.toggle("done", isDone);
+            t.el.classList.toggle("selected", m.id === selectedId);
+            if (t.cb.checked !== isDone) t.cb.checked = isDone;
+            if (show) visibleChildren++;
+          }
+          shownList += visibleChildren;
+
+          const hideFolder = filterActive && visibleChildren === 0;
+          f.folder.classList.toggle("hidden", hideFolder);
+          if (!hideFolder) shownByGroup[c.group] = (shownByGroup[c.group] || 0) + 1;
+
+          const expanded = isFolderExpanded(c.slug);
+          f.folder.classList.toggle("expanded", expanded);
+          f.children.classList.toggle("hidden", !expanded);
+          f.chev.textContent = expanded ? "▾" : "▸";
+          f.folder.setAttribute("aria-expanded", expanded ? "true" : "false");
+
+          const onMap = activeCategories.has(c.slug);
+          f.folder.classList.toggle("map-hidden", !onMap);
+          f.eye.classList.toggle("off", !onMap);
+          const eyeHtml = onMap ? EYE_ON_SVG : EYE_OFF_SVG;
+          if (f.eye.dataset.state !== (onMap ? "on" : "off")) {
+            f.eye.innerHTML = eyeHtml;
+            f.eye.dataset.state = onMap ? "on" : "off";
+          }
+          f.eye.title = onMap ? "Visível no mapa — clique para ocultar esta categoria" : "Oculta no mapa — clique para mostrar esta categoria";
+          f.eye.setAttribute("aria-pressed", onMap ? "true" : "false");
+          f.offTag.classList.toggle("hidden", onMap);
+        }
+
+        markerListPanel.querySelectorAll(".tree-group").forEach((g) => {
+          g.classList.toggle("hidden", filterActive && !shownByGroup[g.dataset.group]);
+        });
+
+        const empty = document.getElementById("treeEmptyMsg");
+        if (empty) empty.classList.toggle("hidden", shownList !== 0);
+
+        visibleCount.textContent = shownList + (shownList === 1 ? " item" : " itens");
+      }
+
+      // Filtering: category visibility (eye) only affects the map; search/status affect both
       function matchesFilters(m, forMap) {
-        if (!activeCategories.has(m.type_slug)) return false;
         const isDone = completedSet.has(m.id);
+        if (forMap && !activeCategories.has(m.type_slug)) return false;
         if (forMap && hideDoneOnMap && isDone) return false;
         if (statusFilter === "done" && !isDone) return false;
         if (statusFilter === "pending" && isDone) return false;
@@ -1592,153 +2113,18 @@
         }
       }
 
-      // Build categories panel & table category dropdown
-      function buildCategoriesUI() {
-        categoriesContainer.innerHTML = "";
-        for (const groupName of DATA.groups) {
-          const cats = DATA.categories.filter((c) => c.group === groupName);
-          if (!cats.length) continue;
-
-          const groupDiv = document.createElement("div");
-          groupDiv.className = "cat-group";
-
-          const title = document.createElement("div");
-          title.className = "cat-group-title";
-          title.textContent = groupName;
-          groupDiv.appendChild(title);
-
-          for (const c of cats) {
-            const row = document.createElement("label");
-            row.className = "cat-row";
-
-            const cb = document.createElement("input");
-            cb.type = "checkbox";
-            cb.checked = activeCategories.has(c.slug);
-            cb.dataset.slug = c.slug;
-            cb.addEventListener("change", () => {
-              if (cb.checked) activeCategories.add(c.slug);
-              else activeCategories.delete(c.slug);
-              refreshAllViews();
-            });
-
-            const icon = document.createElement("span");
-            icon.className = "sprite-mini";
-            const bg = spriteBgPos(c, 21, 28);
-            icon.style.backgroundSize = bg.backgroundSize;
-            icon.style.backgroundPosition = bg.backgroundPosition;
-
-            const nameSpan = document.createElement("span");
-            nameSpan.className = "cat-name";
-            nameSpan.textContent = c.name_pt;
-
-            const countSpan = document.createElement("span");
-            countSpan.className = "cat-count";
-            countSpan.id = "catCount_" + c.slug;
-            countSpan.textContent = "0/" + c.count;
-
-            row.appendChild(cb);
-            row.appendChild(icon);
-            row.appendChild(nameSpan);
-            row.appendChild(countSpan);
-            groupDiv.appendChild(row);
-
-            // Also populate table category dropdown
-            const opt = document.createElement("option");
-            opt.value = c.slug;
-            opt.textContent = c.name_pt + " (" + c.count + ")";
-            tableCatFilter.appendChild(opt);
-          }
-
-          categoriesContainer.appendChild(groupDiv);
-        }
-      }
-
-      // Render sidebar marker list & update pin visibility
+      // Update map pins, sidebar tree, progress, balloon & table
       function refreshAllViews() {
-        let shownList = 0;
-        const frag = document.createDocumentFragment();
-
         for (const m of DATA.markers) {
           const pin = pinElById[m.id];
+          if (!pin) continue;
           const isDone = completedSet.has(m.id);
-          const showOnMap = matchesFilters(m, true);
-          const showInList = matchesFilters(m, false);
-
-          if (pin) {
-            pin.classList.toggle("hidden", !showOnMap);
-            pin.classList.toggle("done", isDone);
-            pin.classList.toggle("selected", m.id === selectedId);
-          }
-
-          if (!showInList) continue;
-          shownList++;
-
-          const cat = catBySlug[m.type_slug];
-          const item = document.createElement("div");
-          item.className = "marker-item" + (isDone ? " done" : "") + (m.id === selectedId ? " selected" : "");
-          item.dataset.id = m.id;
-
-          const cb = document.createElement("input");
-          cb.type = "checkbox";
-          cb.className = "item-check";
-          cb.checked = isDone;
-          cb.title = "Marcar como concluído";
-          cb.addEventListener("click", (e) => e.stopPropagation());
-          cb.addEventListener("change", () => toggleCompleted(m.id));
-
-          const icon = document.createElement("span");
-          icon.className = "sprite-mini";
-          const bg = spriteBgPos(cat, 21, 28);
-          icon.style.backgroundSize = bg.backgroundSize;
-          icon.style.backgroundPosition = bg.backgroundPosition;
-
-          const info = document.createElement("div");
-          info.className = "item-info";
-
-          const nm = document.createElement("div");
-          nm.className = "item-name";
-          nm.textContent = m.nome;
-
-          const sub = document.createElement("div");
-          sub.className = "item-sub";
-
-          const catSpan = document.createElement("span");
-          catSpan.textContent = m.categoria;
-
-          const coordSpan = document.createElement("span");
-          coordSpan.className = "item-coords";
-          coordSpan.textContent = m.x_px + ", " + m.y_px;
-
-          sub.appendChild(catSpan);
-          sub.appendChild(coordSpan);
-          info.appendChild(nm);
-          info.appendChild(sub);
-
-          item.appendChild(cb);
-          item.appendChild(icon);
-          item.appendChild(info);
-
-          item.addEventListener("click", () => {
-            selectMarker(m.id, { panToMap: true, scrollList: false });
-            if (window.innerWidth <= 860) {
-              sidebar.classList.add("collapsed");
-            }
-          });
-
-          frag.appendChild(item);
+          pin.classList.toggle("hidden", !matchesFilters(m, true));
+          pin.classList.toggle("done", isDone);
+          pin.classList.toggle("selected", m.id === selectedId);
         }
 
-        markerListPanel.innerHTML = "";
-        if (shownList === 0) {
-          const empty = document.createElement("div");
-          empty.style.cssText = "padding:24px 12px;text-align:center;color:var(--text-muted);font-size:13px;";
-          empty.textContent = "Nenhum marcador encontrado com os filtros atuais.";
-          markerListPanel.appendChild(empty);
-        } else {
-          markerListPanel.appendChild(frag);
-        }
-
-        visibleCount.textContent = shownList + (shownList === 1 ? " item" : " itens");
+        updateTreeVisibility();
         updateProgressUI();
         if (selectedId) updateInfoCard(selectedId);
         if (tableModal.classList.contains("open")) renderTable();
@@ -1758,14 +2144,24 @@
         const m = markerById[id];
         if (!m) return;
 
-        // Ensure marker's category is visible if selected from table/list
+        // Ensure marker's category is visible on the map if selected from table/tree
         if (!activeCategories.has(m.type_slug)) {
           activeCategories.add(m.type_slug);
-          const cb = categoriesContainer.querySelector('input[data-slug="' + m.type_slug + '"]');
-          if (cb) cb.checked = true;
+        }
+        // Make sure the pin is not hidden by "hide completed" / status filters when navigating to it
+        if (opts && opts.panToMap) {
+          if (hideDoneOnMap && completedSet.has(id)) {
+            hideDoneOnMap = false;
+            chkHideDoneMap.checked = false;
+          }
         }
 
         selectedId = id;
+        hoverTooltip.classList.remove("visible");
+
+        // Expand parent category folder in the sidebar tree
+        expandedCategories.add(m.type_slug);
+
         refreshAllViews();
         updateInfoCard(id);
 
@@ -1773,13 +2169,14 @@
           const targetScale = Math.max(scale, 0.55);
           centerOnMapPoint(m.x_px, m.y_px, targetScale, true);
         }
+        positionPopover();
 
         if (opts && opts.scrollList) {
-          // Switch to Marcadores tab if needed
-          setActiveTab("list");
-          const itemEl = markerListPanel.querySelector('.marker-item[data-id="' + CSS.escape(id) + '"]');
-          if (itemEl) {
-            itemEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          const t = treeItemById[id];
+          if (t && !t.el.classList.contains("hidden")) {
+            t.el.scrollIntoView({ behavior: "smooth", block: "center" });
+          } else if (treeFolderBySlug[m.type_slug]) {
+            treeFolderBySlug[m.type_slug].head.scrollIntoView({ behavior: "smooth", block: "center" });
           }
         }
       }
@@ -1793,16 +2190,14 @@
         const cat = catBySlug[m.type_slug];
         const isDone = completedSet.has(m.id);
 
-        const bg = spriteBgPos(cat, 33, 44);
+        const bg = spriteBgPos(cat, 27, 36);
         infoSprite.style.backgroundSize = bg.backgroundSize;
         infoSprite.style.backgroundPosition = bg.backgroundPosition;
 
         infoName.textContent = m.nome;
         infoCat.textContent = m.categoria + " (" + m.categoria_en + ")";
-        infoPx.textContent = "X: " + m.x_px + " · Y: " + m.y_px;
-        infoPct.textContent = m.x_pct.toFixed(2) + "% · " + m.y_pct.toFixed(2) + "%";
+        infoPx.textContent = "X " + m.x_px + " · Y " + m.y_px + " px";
         infoCode.textContent = m.indicador;
-        infoGroup.textContent = m.grupo;
 
         if (m.descricao) {
           infoDesc.textContent = m.descricao;
@@ -1812,19 +2207,141 @@
         }
 
         btnInfoToggleDone.classList.toggle("is-done", isDone);
-        btnInfoToggleDone.textContent = isDone ? "✓ Concluído (clique para desmarcar)" : "Marcar como concluído";
+        btnInfoToggleDone.setAttribute("aria-pressed", isDone ? "true" : "false");
+        infoToggleBox.textContent = isDone ? "✓" : "";
+        infoToggleLabel.textContent = isDone ? "✓ Concluído (clique para desmarcar)" : "Marcar como concluído";
+        btnInfoToggleDone.title = isDone ? "Clique para desmarcar" : "Clique para marcar como concluído";
 
         infoIgnLink.href = m.ign_id
           ? "https://www.ign.com/maps/death-stranding-2-on-the-beach/australia?marker=" + encodeURIComponent(m.ign_id)
           : DATA.source;
 
         infoCard.classList.add("visible");
+        positionPopover();
       }
 
       function closeInfoCard() {
         selectedId = null;
+        stopPopoverFollow();
         infoCard.classList.remove("visible");
         refreshAllViews();
+      }
+
+      // ===== Popover positioning: anchored to the pin's live screen position =====
+      let popoverFollowRaf = 0;
+      let popoverFollowUntil = 0;
+
+      function readStageTransform() {
+        // Use the live computed transform so the balloon follows CSS-animated pans/zooms
+        const tr = getComputedStyle(mapStage).transform;
+        if (tr && tr !== "none") {
+          try {
+            const mtx = new DOMMatrixReadOnly(tr);
+            return { s: mtx.a || scale, x: mtx.e, y: mtx.f };
+          } catch (err) { /* fall through */ }
+        }
+        return { s: scale, x: tx, y: ty };
+      }
+
+      function currentPinScreenHeight(s) {
+        return 30 + 18 * Math.min(1, s / 0.85);
+      }
+
+      function positionPopover() {
+        if (!selectedId) return;
+        const m = markerById[selectedId];
+        if (!m || !infoCard.classList.contains("visible")) return;
+        const pin = pinElById[selectedId];
+        if (pin && pin.classList.contains("hidden")) {
+          infoCard.style.visibility = "hidden";
+          return;
+        }
+        infoCard.style.visibility = "";
+
+        const live = readStageTransform();
+        const vpW = mapViewport.clientWidth;
+        const vpH = mapViewport.clientHeight;
+        const px = live.x + m.x_px * live.s;      // pin tip
+        const py = live.y + m.y_px * live.s;
+        const pinH = currentPinScreenHeight(live.s) * (pin && pin.classList.contains("selected") ? 1.28 : 1);
+        const pinW = pinH * (66 / 88);
+        const anchorY = py - pinH * 0.5;           // vertical middle of the icon
+
+        const bw = infoCard.offsetWidth;
+        const bh = infoCard.offsetHeight;
+        const gap = 12;
+        const margin = 8;
+
+        // Default: right side of the pin; flip to left near the right edge
+        let side = "right";
+        let left = px + pinW / 2 + gap;
+        if (left + bw > vpW - margin) {
+          const leftAlt = px - pinW / 2 - gap - bw;
+          if (leftAlt >= margin || leftAlt > vpW - margin - (left + bw)) {
+            side = "left";
+            left = leftAlt;
+          }
+        }
+        left = Math.max(margin, Math.min(left, vpW - bw - margin));
+
+        // Clamp vertically inside the map area
+        let top = anchorY - bh / 2;
+        top = Math.max(margin, Math.min(top, vpH - bh - margin));
+
+        // Narrow screens: if the balloon would overlap the pin horizontally, place it below/above the pin
+        const pinLeft = px - pinW / 2;
+        const pinRight = px + pinW / 2;
+        const overlapsPin = left < pinRight + 2 && left + bw > pinLeft - 2;
+        if (overlapsPin) {
+          side = "below";
+          left = Math.max(margin, Math.min(px - bw / 2, vpW - bw - margin));
+          top = py + gap + 6;
+          if (top + bh > vpH - margin) {
+            const above = py - pinH - gap - bh;
+            if (above >= margin) { side = "above"; top = above; }
+            else top = Math.max(margin, vpH - bh - margin);
+          }
+        }
+
+        infoCard.style.transform = "translate3d(" + Math.round(left) + "px, " + Math.round(top) + "px, 0)";
+        for (const s of ["right", "left", "below", "above"]) infoCard.classList.toggle("side-" + s, side === s);
+
+        if (side === "right" || side === "left") {
+          // Arrow points at the icon middle (kept within the balloon's rounded corners)
+          popArrow.style.left = "";
+          let arrowTop = anchorY - top - 6.5;
+          arrowTop = Math.max(12, Math.min(arrowTop, bh - 12 - 13));
+          popArrow.style.top = Math.round(arrowTop) + "px";
+        } else {
+          // Arrow on top/bottom edge, pointing at the pin horizontally
+          popArrow.style.top = "";
+          let arrowLeft = px - left - 6.5;
+          arrowLeft = Math.max(12, Math.min(arrowLeft, bw - 12 - 13));
+          popArrow.style.left = Math.round(arrowLeft) + "px";
+        }
+
+        // If the pin is fully outside the viewport, fade the balloon a bit
+        const offscreen = px < -pinW || px > vpW + pinW || py < -pinH || py - pinH > vpH + pinH;
+        infoCard.style.opacity = offscreen ? "0.55" : "";
+      }
+
+      function stopPopoverFollow() {
+        if (popoverFollowRaf) cancelAnimationFrame(popoverFollowRaf);
+        popoverFollowRaf = 0;
+      }
+
+      function followPopoverDuringAnimation(durationMs) {
+        if (!selectedId) return;
+        popoverFollowUntil = performance.now() + durationMs;
+        if (popoverFollowRaf) return;
+        const step = () => {
+          popoverFollowRaf = 0;
+          positionPopover();
+          if (performance.now() < popoverFollowUntil && selectedId) {
+            popoverFollowRaf = requestAnimationFrame(step);
+          }
+        };
+        popoverFollowRaf = requestAnimationFrame(step);
       }
 
       // Map pan & zoom engine
@@ -1843,6 +2360,9 @@
         markersLayer.style.setProperty("--pin-scale", pinScale.toFixed(5));
 
         zoomBadge.textContent = Math.round(scale * 100) + "%";
+
+        positionPopover();
+        if (animate) followPopoverDuringAnimation(420);
       }
 
       function fitMapToViewport(animate) {
@@ -1961,6 +2481,31 @@
       mapViewport.addEventListener("pointerup", endPointer);
       mapViewport.addEventListener("pointercancel", endPointer);
 
+      // The viewport calls setPointerCapture on pointerdown, so the ensuing "click"
+      // is retargeted to the viewport. Remember which pin (if any) was pressed.
+      let pressedPinId = null;
+      mapViewport.addEventListener("pointerdown", (e) => {
+        const pin = e.target.closest ? e.target.closest(".map-pin") : null;
+        pressedPinId = pin ? pin.dataset.id : null;
+      }, true);
+
+      // Click on empty map space (not a drag) closes the balloon; click on a pin selects it
+      mapViewport.addEventListener("click", (e) => {
+        if (dragMoved) { pressedPinId = null; return; }
+        const directPin = e.target.closest ? e.target.closest(".map-pin") : null;
+        const pinId = directPin ? directPin.dataset.id : pressedPinId;
+        pressedPinId = null;
+        if (pinId) {
+          selectMarker(pinId, { panToMap: false, scrollList: true });
+          return;
+        }
+        if (selectedId) closeInfoCard();
+      });
+
+      // Keep balloon clicks/drags from reaching the map
+      infoCard.addEventListener("pointerdown", (e) => e.stopPropagation());
+      infoCard.addEventListener("wheel", (e) => e.stopPropagation());
+
       // Zoom buttons
       btnZoomIn.addEventListener("click", () => {
         const rect = mapViewport.getBoundingClientRect();
@@ -1974,21 +2519,12 @@
 
       btnResetView.addEventListener("click", () => fitMapToViewport(true));
 
-      // Sidebar toggle & tabs
-      btnCloseSidebar.addEventListener("click", () => sidebar.classList.add("collapsed"));
-      btnToggleSidebar.addEventListener("click", () => sidebar.classList.toggle("collapsed"));
-
-      function setActiveTab(name) {
-        tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
-        const isList = name === "list";
-        tabListControls.classList.toggle("hidden", !isList);
-        markerListPanel.classList.toggle("hidden", !isList);
-        categoriesPanel.classList.toggle("hidden", isList);
+      // Sidebar toggle
+      function afterSidebarTransition() {
+        setTimeout(() => { positionPopover(); followPopoverDuringAnimation(300); }, 240);
       }
-
-      tabBtns.forEach((btn) => {
-        btn.addEventListener("click", () => setActiveTab(btn.dataset.tab));
-      });
+      btnCloseSidebar.addEventListener("click", () => { sidebar.classList.add("collapsed"); afterSidebarTransition(); });
+      btnToggleSidebar.addEventListener("click", () => { sidebar.classList.toggle("collapsed"); afterSidebarTransition(); });
 
       // Search & filters
       searchInput.addEventListener("input", () => {
@@ -2020,14 +2556,22 @@
 
       btnCatAll.addEventListener("click", () => {
         for (const c of DATA.categories) activeCategories.add(c.slug);
-        categoriesContainer.querySelectorAll('input[type="checkbox"]').forEach((cb) => (cb.checked = true));
         refreshAllViews();
       });
 
       btnCatNone.addEventListener("click", () => {
         activeCategories.clear();
-        categoriesContainer.querySelectorAll('input[type="checkbox"]').forEach((cb) => (cb.checked = false));
         refreshAllViews();
+      });
+
+      btnExpandAll.addEventListener("click", () => {
+        for (const c of DATA.categories) expandedCategories.add(c.slug);
+        updateTreeVisibility();
+      });
+
+      btnCollapseAll.addEventListener("click", () => {
+        expandedCategories.clear();
+        updateTreeVisibility();
       });
 
       // Info card buttons
@@ -2295,7 +2839,8 @@
       });
 
       // Boot sequence
-      buildCategoriesUI();
+      populateTableCategoryDropdown();
+      buildTreeUI();
       buildMapPins();
       refreshAllViews();
 
@@ -2318,6 +2863,7 @@
         if (rect.width && rect.height) {
           minScale = Math.max(0.05, Math.min((rect.width - 24) / MAP_W, (rect.height - 24) / MAP_H) * 0.75);
         }
+        positionPopover();
       });
     })();
   </script>
