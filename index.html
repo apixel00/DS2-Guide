@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Death Stranding 2 — Mapa Interativo da Austrália &amp; Checklist</title>
+  <style>
+    :root {
+      --bg: #090d14;
+      --panel: #101622;
+      --panel-2: #161f30;
+      --panel-3: #1d283d;
+      --border: #26334d;
+      --border-soft: rgba(148, 163, 184, 0.14);
+      --text: #e6edf7;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #e5a93c;
+      --accent-soft: rgba(229, 169, 60, 0.16);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.16);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.16);
+      --red: #ef4444;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      --sidebar-w: 380px;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    /* Layout */
+    .app {
+      display: flex;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      min-width: var(--sidebar-w);
+      height: 100%;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 30;
+      transition: margin-left 0.22s ease, transform 0.22s ease;
+    }
+
+    .sidebar.collapsed {
+      margin-left: calc(var(--sidebar-w) * -1);
+    }
+
+    .sidebar-header {
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #141c2c 0%, #101622 100%);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0b0f17;
+      background: var(--accent);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover {
+      background: var(--panel-3);
+      border-color: #3b4f75;
+    }
+
+    .icon-btn.primary {
+      background: var(--accent-soft);
+      border-color: rgba(229, 169, 60, 0.45);
+      color: #fcd37b;
+    }
+
+    .icon-btn.primary:hover {
+      background: rgba(229, 169, 60, 0.25);
+    }
+
+    .icon-btn.danger:hover {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+    }
+
+    /* Progress bar */
+    .progress-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .progress-count {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .progress-pct {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .progress-track {
+      height: 7px;
+      background: #0b101b;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #16a34a, #22c55e, #4ade80);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .progress-actions .icon-btn {
+      flex: 1;
+      padding: 5px 7px;
+      font-size: 11.5px;
+    }
+
+    /* Sidebar tabs */
+    .sidebar-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: #0e1420;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px 8px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      background: rgba(229, 169, 60, 0.06);
+    }
+
+    /* Search & filter controls */
+    .controls-block {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      background: #0b101b;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 32px 8px 11px;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--cyan);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 15px;
+      padding: 2px 6px;
+      display: none;
+    }
+
+    .search-clear.visible {
+      display: block;
+    }
+
+    .status-pills {
+      display: flex;
+      gap: 5px;
+    }
+
+    .pill-btn {
+      flex: 1;
+      background: #0b101b;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill-btn.active {
+      background: var(--cyan-soft);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #bae6fd;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      gap: 8px;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-label input[type="checkbox"] {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .list-meta {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Scrollable panel body */
+    .sidebar-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 10px 18px;
+    }
+
+    .sidebar-body::-webkit-scrollbar { width: 8px; }
+    .sidebar-body::-webkit-scrollbar-track { background: transparent; }
+    .sidebar-body::-webkit-scrollbar-thumb { background: #26334d; border-radius: 99px; }
+
+    .hidden { display: none !important; }
+
+    /* Marker list items */
+    .marker-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 9px;
+      margin-bottom: 4px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.015);
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s;
+    }
+
+    .marker-item:hover {
+      background: var(--panel-2);
+      border-color: var(--border);
+    }
+
+    .marker-item.selected {
+      background: var(--cyan-soft);
+      border-color: rgba(56, 189, 248, 0.65);
+    }
+
+    .marker-item.done {
+      opacity: 0.68;
+    }
+
+    .marker-item.done .item-name {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .item-check {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--green);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .sprite-mini {
+      width: 21px;
+      height: 28px;
+      flex-shrink: 0;
+      background-image: url("atlas.png");
+      background-repeat: no-repeat;
+      background-size: 208.09px 208.73px; /* 654*(21/66) x 656*(28/88) */
+      display: inline-block;
+    }
+
+    .item-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .item-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.3;
+    }
+
+    .item-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 1px;
+    }
+
+    .item-coords {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      color: var(--text-dim);
+      flex-shrink: 0;
+    }
+
+    /* Category filter panel */
+    .cat-actions {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .cat-actions .icon-btn {
+      flex: 1;
+      font-size: 12px;
+      padding: 6px 8px;
+    }
+
+    .cat-group {
+      margin-bottom: 14px;
+    }
+
+    .cat-group-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 4px 4px 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cat-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.12s;
+      user-select: none;
+    }
+
+    .cat-row:hover {
+      background: var(--panel-2);
+    }
+
+    .cat-row input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .cat-name {
+      flex: 1;
+      font-size: 12.5px;
+      color: var(--text);
+    }
+
+    .cat-count {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      background: #0b101b;
+      padding: 2px 6px;
+      border-radius: 99px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .cat-count.all-done {
+      color: var(--green);
+      border-color: rgba(34, 197, 94, 0.4);
+      background: var(--green-soft);
+    }
+
+    /* Map viewport */
+    .map-area {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background: #05080d;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .map-viewport {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      cursor: grab;
+      overflow: hidden;
+    }
+
+    .map-viewport.dragging {
+      cursor: grabbing;
+    }
+
+    .map-stage {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+
+    .map-stage.animating {
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .map-image {
+      display: block;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .markers-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      --pin-scale: 1;
+    }
+
+    /* Individual map pin */
+    .map-pin {
+      position: absolute;
+      width: 66px;
+      height: 88px;
+      margin: 0;
+      padding: 0;
+      border: none;
+      background-color: transparent;
+      background-image: url("atlas.png");
+      background-repeat: no-repeat;
+      transform-origin: 33px 88px;
+      transform: translate(-33px, -88px) scale(var(--pin-scale));
+      cursor: pointer;
+      pointer-events: auto;
+      z-index: 2;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.7));
+      transition: filter 0.12s, opacity 0.15s;
+    }
+
+    .map-pin:hover {
+      z-index: 20;
+      filter: drop-shadow(0 0 10px rgba(229, 169, 60, 0.95));
+      transform: translate(-33px, -88px) scale(calc(var(--pin-scale) * 1.16));
+    }
+
+    .map-pin.done {
+      opacity: 0.45;
+      filter: saturate(0.45) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+    }
+
+    .map-pin.done:hover {
+      opacity: 0.9;
+    }
+
+    .map-pin.done::after {
+      content: "✓";
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #052e16;
+      font-weight: 900;
+      font-size: 16px;
+      line-height: 24px;
+      text-align: center;
+      border: 2px solid #090d14;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    .map-pin.selected {
+      z-index: 30;
+      opacity: 1 !important;
+      filter: drop-shadow(0 0 14px rgba(56, 189, 248, 1));
+      transform: translate(-33px, -88px) scale(calc(var(--pin-scale) * 1.28));
+    }
+
+    .map-pin.selected::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -8px;
+      width: 34px;
+      height: 16px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      border: 3px solid var(--cyan);
+      box-shadow: 0 0 16px var(--cyan), inset 0 0 8px var(--cyan);
+      animation: pulseRing 1.4s ease-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: translateX(-50%) scale(0.75); opacity: 1; }
+      100% { transform: translateX(-50%) scale(1.9); opacity: 0; }
+    }
+
+    /* Map floating controls */
+    .map-top-left {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 25;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .map-top-right {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .float-btn {
+      background: rgba(16, 22, 34, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .float-btn:hover {
+      background: rgba(29, 40, 61, 0.96);
+      border-color: #475f8a;
+    }
+
+    .zoom-btn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .zoom-badge {
+      background: rgba(16, 22, 34, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 6px;
+      font-size: 11px;
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text-muted);
+    }
+
+    /* Bottom-left cursor coordinate readout */
+    .coords-bar {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      z-index: 20;
+      background: rgba(16, 22, 34, 0.88);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    /* Hover tooltip */
+    .hover-tooltip {
+      position: fixed;
+      z-index: 60;
+      pointer-events: none;
+      background: rgba(9, 13, 20, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      box-shadow: var(--shadow);
+      max-width: 280px;
+      display: none;
+    }
+
+    .hover-tooltip.visible {
+      display: block;
+    }
+
+    .tt-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .tt-cat {
+      font-size: 11px;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    /* Selected marker info card */
+    .info-card {
+      position: absolute;
+      bottom: 18px;
+      right: 18px;
+      z-index: 28;
+      width: 350px;
+      max-width: calc(100% - 36px);
+      background: rgba(16, 22, 34, 0.96);
+      backdrop-filter: blur(10px);
+      border: 1px solid #35496d;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 14px 16px;
+      display: none;
+    }
+
+    .info-card.visible {
+      display: block;
+    }
+
+    .info-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      margin-bottom: 10px;
+    }
+
+    .sprite-card {
+      width: 33px;
+      height: 44px;
+      flex-shrink: 0;
+      background-image: url("atlas.png");
+      background-repeat: no-repeat;
+      background-size: 327px 328px; /* exact 0.5x of 654x656 */
+    }
+
+    .info-titles {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .info-name {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    .info-cat {
+      font-size: 12px;
+      color: var(--accent);
+      margin-top: 3px;
+    }
+
+    .info-close {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .info-close:hover {
+      background: var(--panel-3);
+      color: var(--text);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .info-chip {
+      background: #0b101b;
+      border: 1px solid var(--border-soft);
+      border-radius: 7px;
+      padding: 6px 8px;
+    }
+
+    .info-chip-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      margin-bottom: 2px;
+    }
+
+    .info-chip-val {
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text);
+    }
+
+    .info-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .info-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .done-toggle-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .done-toggle-btn:hover {
+      background: var(--panel-3);
+    }
+
+    .done-toggle-btn.is-done {
+      background: var(--green-soft);
+      border-color: rgba(34, 197, 94, 0.55);
+      color: #86efac;
+    }
+
+    .ign-link {
+      font-size: 12px;
+      color: var(--cyan);
+      text-decoration: none;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0b101b;
+      white-space: nowrap;
+    }
+
+    .ign-link:hover {
+      border-color: var(--cyan);
+    }
+
+    /* Loading overlay */
+    .map-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(9, 13, 20, 0.85);
+      z-index: 40;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid rgba(229, 169, 60, 0.2);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Modal: Tabela de Coordenadas */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(4, 7, 12, 0.78);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 1180px;
+      max-width: 100%;
+      height: 88vh;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .modal-toolbar {
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--border);
+      background: #0d131f;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .modal-toolbar .search-input {
+      max-width: 300px;
+    }
+
+    .modal-select {
+      background: #0b101b;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      color: var(--text);
+    }
+
+    .table-wrap {
+      flex: 1;
+      overflow: auto;
+    }
+
+    table.coord-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .coord-table thead th {
+      position: sticky;
+      top: 0;
+      background: #141c2c;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 10px;
+      text-align: left;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      z-index: 2;
+    }
+
+    .coord-table thead th:hover {
+      color: var(--text);
+    }
+
+    .coord-table thead th.sorted {
+      color: var(--accent);
+    }
+
+    .coord-table tbody tr {
+      border-bottom: 1px solid var(--border-soft);
+      transition: background 0.1s;
+    }
+
+    .coord-table tbody tr:hover {
+      background: rgba(56, 189, 248, 0.07);
+    }
+
+    .coord-table tbody tr.done td.col-name {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .coord-table td {
+      padding: 7px 10px;
+      vertical-align: middle;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .code-tag {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      background: #0b101b;
+      border: 1px solid var(--border-soft);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #cbd5e1;
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #141c2c;
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 860px) {
+      :root { --sidebar-w: 320px; }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        margin-left: 0 !important;
+        transform: translateX(0);
+        box-shadow: var(--shadow);
+      }
+      .sidebar.collapsed {
+        transform: translateX(-105%);
+      }
+      .info-card {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        width: auto;
+      }
+      .coords-bar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-row">
+          <div>
+            <h1 class="brand-title">
+              <span class="brand-badge">DS2</span>
+              <span>Mapa da Austrália</span>
+            </h1>
+            <div class="brand-sub">297 marcadores oficiais · 7.874 × 7.593 px</div>
+          </div>
+          <button class="icon-btn" id="btnCloseSidebar" title="Recolher painel">✕</button>
+        </div>
+
+        <div class="progress-box">
+          <div class="progress-top">
+            <span class="progress-count" id="progressCount">0 / 297 concluídos</span>
+            <span class="progress-pct" id="progressPct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-actions">
+            <button class="icon-btn" id="btnExportJson" title="Exportar progresso em JSON">Exportar</button>
+            <button class="icon-btn" id="btnImportJson" title="Importar progresso de JSON">Importar</button>
+            <button class="icon-btn danger" id="btnClearAll" title="Limpar todos os checks">Limpar</button>
+            <input type="file" id="importFileInput" accept="application/json,.json" class="hidden">
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-tabs">
+        <button class="tab-btn active" data-tab="list">Marcadores</button>
+        <button class="tab-btn" data-tab="categories">Categorias (16)</button>
+      </div>
+
+      <!-- TAB: MARKER LIST -->
+      <div id="tabListControls" class="controls-block">
+        <div class="search-wrap">
+          <input type="text" id="searchInput" class="search-input" placeholder="Buscar por nome, ordem, categoria..." autocomplete="off">
+          <button id="btnClearSearch" class="search-clear" title="Limpar busca">×</button>
+        </div>
+
+        <div class="status-pills">
+          <button class="pill-btn active" data-status="all">Todos</button>
+          <button class="pill-btn" data-status="pending">Pendentes</button>
+          <button class="pill-btn" data-status="done">Concluídos</button>
+        </div>
+
+        <div class="toggle-row">
+          <label class="toggle-label">
+            <input type="checkbox" id="chkHideDoneMap">
+            <span>Ocultar concluídos no mapa</span>
+          </label>
+          <span class="list-meta" id="visibleCount">297 itens</span>
+        </div>
+      </div>
+
+      <div class="sidebar-body" id="markerListPanel"></div>
+
+      <!-- TAB: CATEGORIES -->
+      <div class="sidebar-body hidden" id="categoriesPanel">
+        <div class="cat-actions">
+          <button class="icon-btn" id="btnCatAll">Marcar todas</button>
+          <button class="icon-btn" id="btnCatNone">Desmarcar todas</button>
+        </div>
+        <div id="categoriesContainer"></div>
+      </div>
+    </aside>
+
+    <!-- MAIN MAP AREA -->
+    <main class="map-area">
+      <div class="map-top-left">
+        <button class="float-btn" id="btnToggleSidebar" title="Abrir/Recolher lista">☰ Lista</button>
+        <button class="float-btn" id="btnOpenTable" title="Abrir tabela de coordenadas">☷ Tabela de Coordenadas</button>
+      </div>
+
+      <div class="map-top-right">
+        <button class="float-btn zoom-btn" id="btnZoomIn" title="Aumentar zoom (+)">+</button>
+        <div class="zoom-badge" id="zoomBadge">100%</div>
+        <button class="float-btn zoom-btn" id="btnZoomOut" title="Diminuir zoom (-)">−</button>
+        <button class="float-btn zoom-btn" id="btnResetView" title="Resetar visualização (0)">⌖</button>
+      </div>
+
+      <div class="map-viewport" id="mapViewport">
+        <div class="map-stage" id="mapStage">
+          <img src="map.jpg" alt="Mapa da Austrália — Death Stranding 2" class="map-image" id="mapImage" draggable="false">
+          <div class="markers-layer" id="markersLayer"></div>
+        </div>
+      </div>
+
+      <div class="coords-bar" id="coordsBar">Cursor: X — px · Y — px</div>
+
+      <!-- Selected Marker Info Card -->
+      <section class="info-card" id="infoCard" aria-live="polite">
+        <div class="info-head">
+          <div class="sprite-card" id="infoSprite"></div>
+          <div class="info-titles">
+            <h2 class="info-name" id="infoName"></h2>
+            <div class="info-cat" id="infoCat"></div>
+          </div>
+          <button class="info-close" id="btnCloseInfo" title="Fechar (Esc)">×</button>
+        </div>
+        <div class="info-grid">
+          <div class="info-chip">
+            <div class="info-chip-label">Coordenada (px)</div>
+            <div class="info-chip-val" id="infoPx"></div>
+          </div>
+          <div class="info-chip">
+            <div class="info-chip-label">Posição (%)</div>
+            <div class="info-chip-val" id="infoPct"></div>
+          </div>
+          <div class="info-chip">
+            <div class="info-chip-label">Indicador</div>
+            <div class="info-chip-val" id="infoCode"></div>
+          </div>
+          <div class="info-chip">
+            <div class="info-chip-label">Grupo</div>
+            <div class="info-chip-val" id="infoGroup"></div>
+          </div>
+        </div>
+        <div class="info-desc hidden" id="infoDesc"></div>
+        <div class="info-footer">
+          <button class="done-toggle-btn" id="btnInfoToggleDone"></button>
+          <a class="ign-link" id="infoIgnLink" target="_blank" rel="noopener noreferrer">Abrir na IGN ↗</a>
+        </div>
+      </section>
+
+      <div class="map-loading" id="mapLoading">
+        <div class="spinner"></div>
+        <div>Carregando mapa em alta resolução (7.874 × 7.593 px)...</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Hover Tooltip -->
+  <div class="hover-tooltip" id="hoverTooltip">
+    <div class="tt-title" id="ttTitle"></div>
+    <div class="tt-cat" id="ttCat"></div>
+  </div>
+
+  <!-- Modal: Tabela de Coordenadas -->
+  <div class="modal-backdrop" id="tableModal" role="dialog" aria-modal="true" aria-labelledby="tableModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title" id="tableModalTitle">Tabela de Coordenadas — Austrália (297 marcadores)</h2>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button class="icon-btn primary" id="btnDownloadCsv">⬇ Baixar CSV</button>
+          <button class="icon-btn" id="btnCloseTable">✕ Fechar</button>
+        </div>
+      </div>
+      <div class="modal-toolbar">
+        <input type="text" id="tableSearch" class="search-input" placeholder="Filtrar tabela por nome, indicador, categoria...">
+        <select id="tableCatFilter" class="modal-select">
+          <option value="">Todas as categorias</option>
+        </select>
+        <select id="tableStatusFilter" class="modal-select">
+          <option value="all">Todos os status</option>
+          <option value="pending">Pendentes</option>
+          <option value="done">Concluídos</option>
+        </select>
+        <span class="list-meta" id="tableRowCount" style="margin-left:auto;"></span>
+      </div>
+      <div class="table-wrap">
+        <table class="coord-table">
+          <thead>
+            <tr>
+              <th data-sort="done" style="width:52px;">Check</th>
+              <th style="width:42px; cursor:default;">Ícone</th>
+              <th data-sort="indicador">Indicador</th>
+              <th data-sort="nome">Nome</th>
+              <th data-sort="categoria">Categoria</th>
+              <th data-sort="x_px">X (px)</th>
+              <th data-sort="y_px">Y (px)</th>
+              <th style="width:115px; cursor:default;">Ação</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Data bundle (funciona no GitHub Pages e via file:// sem CORS) -->
+  <script src="markers-data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "ds2_australia_completed_v1";
+      const DATA = window.DS2_MAP_DATA;
+      if (!DATA || !Array.isArray(DATA.markers)) {
+        alert("Erro: arquivo markers-data.js não foi carregado corretamente.");
+        return;
+      }
+
+      const MAP_W = DATA.mapWidth;
+      const MAP_H = DATA.mapHeight;
+      const ATLAS_W = DATA.atlasWidth || 654;
+      const ATLAS_H = DATA.atlasHeight || 656;
+
+      // Maps for fast lookup
+      const catBySlug = Object.create(null);
+      for (const c of DATA.categories) catBySlug[c.slug] = c;
+
+      const markerById = Object.create(null);
+      for (const m of DATA.markers) markerById[m.id] = m;
+
+      // State
+      const completedSet = loadCompleted();
+      const activeCategories = new Set(DATA.categories.map((c) => c.slug));
+      let statusFilter = "all"; // all | pending | done
+      let hideDoneOnMap = false;
+      let searchQuery = "";
+      let selectedId = null;
+
+      // Table sort state
+      let tableSortKey = "categoria";
+      let tableSortDir = 1; // 1 asc, -1 desc
+
+      // Map transform state
+      let scale = 0.15;
+      let minScale = 0.08;
+      let maxScale = 2.6;
+      let tx = 0;
+      let ty = 0;
+      let isDragging = false;
+      let dragMoved = false;
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let dragOriginTx = 0;
+      let dragOriginTy = 0;
+
+      // Touch pinch state
+      const activePointers = new Map();
+      let pinchStartDist = 0;
+      let pinchStartScale = 1;
+      let pinchMidX = 0;
+      let pinchMidY = 0;
+      let pinchStartTx = 0;
+      let pinchStartTy = 0;
+
+      // DOM refs
+      const sidebar = document.getElementById("sidebar");
+      const btnCloseSidebar = document.getElementById("btnCloseSidebar");
+      const btnToggleSidebar = document.getElementById("btnToggleSidebar");
+      const progressCount = document.getElementById("progressCount");
+      const progressPct = document.getElementById("progressPct");
+      const progressFill = document.getElementById("progressFill");
+      const btnExportJson = document.getElementById("btnExportJson");
+      const btnImportJson = document.getElementById("btnImportJson");
+      const btnClearAll = document.getElementById("btnClearAll");
+      const importFileInput = document.getElementById("importFileInput");
+
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const tabListControls = document.getElementById("tabListControls");
+      const markerListPanel = document.getElementById("markerListPanel");
+      const categoriesPanel = document.getElementById("categoriesPanel");
+      const categoriesContainer = document.getElementById("categoriesContainer");
+      const btnCatAll = document.getElementById("btnCatAll");
+      const btnCatNone = document.getElementById("btnCatNone");
+
+      const searchInput = document.getElementById("searchInput");
+      const btnClearSearch = document.getElementById("btnClearSearch");
+      const statusPillBtns = document.querySelectorAll(".pill-btn");
+      const chkHideDoneMap = document.getElementById("chkHideDoneMap");
+      const visibleCount = document.getElementById("visibleCount");
+
+      const mapViewport = document.getElementById("mapViewport");
+      const mapStage = document.getElementById("mapStage");
+      const mapImage = document.getElementById("mapImage");
+      const markersLayer = document.getElementById("markersLayer");
+      const mapLoading = document.getElementById("mapLoading");
+      const coordsBar = document.getElementById("coordsBar");
+      const zoomBadge = document.getElementById("zoomBadge");
+      const btnZoomIn = document.getElementById("btnZoomIn");
+      const btnZoomOut = document.getElementById("btnZoomOut");
+      const btnResetView = document.getElementById("btnResetView");
+
+      const hoverTooltip = document.getElementById("hoverTooltip");
+      const ttTitle = document.getElementById("ttTitle");
+      const ttCat = document.getElementById("ttCat");
+
+      const infoCard = document.getElementById("infoCard");
+      const infoSprite = document.getElementById("infoSprite");
+      const infoName = document.getElementById("infoName");
+      const infoCat = document.getElementById("infoCat");
+      const infoPx = document.getElementById("infoPx");
+      const infoPct = document.getElementById("infoPct");
+      const infoCode = document.getElementById("infoCode");
+      const infoGroup = document.getElementById("infoGroup");
+      const infoDesc = document.getElementById("infoDesc");
+      const btnInfoToggleDone = document.getElementById("btnInfoToggleDone");
+      const infoIgnLink = document.getElementById("infoIgnLink");
+      const btnCloseInfo = document.getElementById("btnCloseInfo");
+
+      const btnOpenTable = document.getElementById("btnOpenTable");
+      const tableModal = document.getElementById("tableModal");
+      const btnCloseTable = document.getElementById("btnCloseTable");
+      const btnDownloadCsv = document.getElementById("btnDownloadCsv");
+      const tableSearch = document.getElementById("tableSearch");
+      const tableCatFilter = document.getElementById("tableCatFilter");
+      const tableStatusFilter = document.getElementById("tableStatusFilter");
+      const tableRowCount = document.getElementById("tableRowCount");
+      const tableBody = document.getElementById("tableBody");
+      const toastEl = document.getElementById("toast");
+
+      // Element caches
+      const pinElById = Object.create(null);
+
+      // Helpers
+      function normalizeText(str) {
+        return String(str || "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase();
+      }
+
+      function loadCompleted() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return new Set();
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            return new Set(parsed.filter((id) => typeof id === "string" && markerById[id]));
+          }
+        } catch (err) {
+          console.warn("Falha ao ler localStorage:", err);
+        }
+        return new Set();
+      }
+
+      function saveCompleted() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(completedSet)));
+        } catch (err) {
+          console.warn("Falha ao salvar localStorage:", err);
+        }
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+      }
+
+      function spriteBgPos(cat, targetW, targetH) {
+        const sx = targetW / cat.icon.width;
+        const sy = targetH / cat.icon.height;
+        const bgW = ATLAS_W * sx;
+        const bgH = ATLAS_H * sy;
+        const posX = -cat.icon.offsetX * sx;
+        const posY = -cat.icon.offsetY * sy;
+        return {
+          backgroundSize: bgW.toFixed(2) + "px " + bgH.toFixed(2) + "px",
+          backgroundPosition: posX.toFixed(2) + "px " + posY.toFixed(2) + "px",
+        };
+      }
+
+      // Initialize map dimensions
+      mapStage.style.width = MAP_W + "px";
+      mapStage.style.height = MAP_H + "px";
+      mapImage.width = MAP_W;
+      mapImage.height = MAP_H;
+
+      // Build all 297 pins once on the map layer
+      function buildMapPins() {
+        const frag = document.createDocumentFragment();
+        for (const m of DATA.markers) {
+          const cat = catBySlug[m.type_slug];
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "map-pin";
+          btn.dataset.id = m.id;
+          btn.style.left = m.x_px + "px";
+          btn.style.top = m.y_px + "px";
+          btn.style.backgroundPosition = (-cat.icon.offsetX) + "px " + (-cat.icon.offsetY) + "px";
+          btn.setAttribute("aria-label", m.nome + " (" + m.categoria + ")");
+          if (completedSet.has(m.id)) btn.classList.add("done");
+
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (dragMoved) return;
+            selectMarker(m.id, { panToMap: false, scrollList: true });
+          });
+
+          btn.addEventListener("mouseenter", (e) => {
+            ttTitle.textContent = m.nome;
+            ttCat.textContent = m.categoria + (completedSet.has(m.id) ? " · Concluído ✓" : "");
+            hoverTooltip.classList.add("visible");
+            positionTooltip(e.clientX, e.clientY);
+          });
+
+          btn.addEventListener("mousemove", (e) => {
+            positionTooltip(e.clientX, e.clientY);
+          });
+
+          btn.addEventListener("mouseleave", () => {
+            hoverTooltip.classList.remove("visible");
+          });
+
+          pinElById[m.id] = btn;
+          frag.appendChild(btn);
+        }
+        markersLayer.appendChild(frag);
+      }
+
+      function positionTooltip(clientX, clientY) {
+        const pad = 14;
+        const rect = hoverTooltip.getBoundingClientRect();
+        let left = clientX + pad;
+        let top = clientY + pad;
+        if (left + rect.width > window.innerWidth - 10) left = clientX - rect.width - pad;
+        if (top + rect.height > window.innerHeight - 10) top = clientY - rect.height - pad;
+        hoverTooltip.style.left = left + "px";
+        hoverTooltip.style.top = top + "px";
+      }
+
+      // Filtering
+      function matchesFilters(m, forMap) {
+        if (!activeCategories.has(m.type_slug)) return false;
+        const isDone = completedSet.has(m.id);
+        if (forMap && hideDoneOnMap && isDone) return false;
+        if (statusFilter === "done" && !isDone) return false;
+        if (statusFilter === "pending" && isDone) return false;
+        if (searchQuery) {
+          const hay = normalizeText(m.nome + " " + m.categoria + " " + m.categoria_en + " " + m.indicador + " " + m.descricao);
+          if (!hay.includes(searchQuery)) return false;
+        }
+        return true;
+      }
+
+      // Render progress bar & category counts
+      function updateProgressUI() {
+        const total = DATA.markers.length;
+        const done = completedSet.size;
+        const pct = total ? ((done / total) * 100).toFixed(1) : "0.0";
+        progressCount.textContent = done + " / " + total + " concluídos";
+        progressPct.textContent = pct.replace(".", ",") + "%";
+        progressFill.style.width = (total ? (done / total) * 100 : 0) + "%";
+
+        // Update category counts
+        const doneByCat = Object.create(null);
+        for (const id of completedSet) {
+          const m = markerById[id];
+          if (m) doneByCat[m.type_slug] = (doneByCat[m.type_slug] || 0) + 1;
+        }
+        for (const c of DATA.categories) {
+          const badge = document.getElementById("catCount_" + c.slug);
+          if (badge) {
+            const cd = doneByCat[c.slug] || 0;
+            badge.textContent = cd + "/" + c.count;
+            badge.classList.toggle("all-done", cd === c.count && c.count > 0);
+          }
+        }
+      }
+
+      // Build categories panel & table category dropdown
+      function buildCategoriesUI() {
+        categoriesContainer.innerHTML = "";
+        for (const groupName of DATA.groups) {
+          const cats = DATA.categories.filter((c) => c.group === groupName);
+          if (!cats.length) continue;
+
+          const groupDiv = document.createElement("div");
+          groupDiv.className = "cat-group";
+
+          const title = document.createElement("div");
+          title.className = "cat-group-title";
+          title.textContent = groupName;
+          groupDiv.appendChild(title);
+
+          for (const c of cats) {
+            const row = document.createElement("label");
+            row.className = "cat-row";
+
+            const cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.checked = activeCategories.has(c.slug);
+            cb.dataset.slug = c.slug;
+            cb.addEventListener("change", () => {
+              if (cb.checked) activeCategories.add(c.slug);
+              else activeCategories.delete(c.slug);
+              refreshAllViews();
+            });
+
+            const icon = document.createElement("span");
+            icon.className = "sprite-mini";
+            const bg = spriteBgPos(c, 21, 28);
+            icon.style.backgroundSize = bg.backgroundSize;
+            icon.style.backgroundPosition = bg.backgroundPosition;
+
+            const nameSpan = document.createElement("span");
+            nameSpan.className = "cat-name";
+            nameSpan.textContent = c.name_pt;
+
+            const countSpan = document.createElement("span");
+            countSpan.className = "cat-count";
+            countSpan.id = "catCount_" + c.slug;
+            countSpan.textContent = "0/" + c.count;
+
+            row.appendChild(cb);
+            row.appendChild(icon);
+            row.appendChild(nameSpan);
+            row.appendChild(countSpan);
+            groupDiv.appendChild(row);
+
+            // Also populate table category dropdown
+            const opt = document.createElement("option");
+            opt.value = c.slug;
+            opt.textContent = c.name_pt + " (" + c.count + ")";
+            tableCatFilter.appendChild(opt);
+          }
+
+          categoriesContainer.appendChild(groupDiv);
+        }
+      }
+
+      // Render sidebar marker list & update pin visibility
+      function refreshAllViews() {
+        let shownList = 0;
+        const frag = document.createDocumentFragment();
+
+        for (const m of DATA.markers) {
+          const pin = pinElById[m.id];
+          const isDone = completedSet.has(m.id);
+          const showOnMap = matchesFilters(m, true);
+          const showInList = matchesFilters(m, false);
+
+          if (pin) {
+            pin.classList.toggle("hidden", !showOnMap);
+            pin.classList.toggle("done", isDone);
+            pin.classList.toggle("selected", m.id === selectedId);
+          }
+
+          if (!showInList) continue;
+          shownList++;
+
+          const cat = catBySlug[m.type_slug];
+          const item = document.createElement("div");
+          item.className = "marker-item" + (isDone ? " done" : "") + (m.id === selectedId ? " selected" : "");
+          item.dataset.id = m.id;
+
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.className = "item-check";
+          cb.checked = isDone;
+          cb.title = "Marcar como concluído";
+          cb.addEventListener("click", (e) => e.stopPropagation());
+          cb.addEventListener("change", () => toggleCompleted(m.id));
+
+          const icon = document.createElement("span");
+          icon.className = "sprite-mini";
+          const bg = spriteBgPos(cat, 21, 28);
+          icon.style.backgroundSize = bg.backgroundSize;
+          icon.style.backgroundPosition = bg.backgroundPosition;
+
+          const info = document.createElement("div");
+          info.className = "item-info";
+
+          const nm = document.createElement("div");
+          nm.className = "item-name";
+          nm.textContent = m.nome;
+
+          const sub = document.createElement("div");
+          sub.className = "item-sub";
+
+          const catSpan = document.createElement("span");
+          catSpan.textContent = m.categoria;
+
+          const coordSpan = document.createElement("span");
+          coordSpan.className = "item-coords";
+          coordSpan.textContent = m.x_px + ", " + m.y_px;
+
+          sub.appendChild(catSpan);
+          sub.appendChild(coordSpan);
+          info.appendChild(nm);
+          info.appendChild(sub);
+
+          item.appendChild(cb);
+          item.appendChild(icon);
+          item.appendChild(info);
+
+          item.addEventListener("click", () => {
+            selectMarker(m.id, { panToMap: true, scrollList: false });
+            if (window.innerWidth <= 860) {
+              sidebar.classList.add("collapsed");
+            }
+          });
+
+          frag.appendChild(item);
+        }
+
+        markerListPanel.innerHTML = "";
+        if (shownList === 0) {
+          const empty = document.createElement("div");
+          empty.style.cssText = "padding:24px 12px;text-align:center;color:var(--text-muted);font-size:13px;";
+          empty.textContent = "Nenhum marcador encontrado com os filtros atuais.";
+          markerListPanel.appendChild(empty);
+        } else {
+          markerListPanel.appendChild(frag);
+        }
+
+        visibleCount.textContent = shownList + (shownList === 1 ? " item" : " itens");
+        updateProgressUI();
+        if (selectedId) updateInfoCard(selectedId);
+        if (tableModal.classList.contains("open")) renderTable();
+      }
+
+      // Toggle completion
+      function toggleCompleted(id) {
+        if (!markerById[id]) return;
+        if (completedSet.has(id)) completedSet.delete(id);
+        else completedSet.add(id);
+        saveCompleted();
+        refreshAllViews();
+      }
+
+      // Select marker (bidirectional sync)
+      function selectMarker(id, opts) {
+        const m = markerById[id];
+        if (!m) return;
+
+        // Ensure marker's category is visible if selected from table/list
+        if (!activeCategories.has(m.type_slug)) {
+          activeCategories.add(m.type_slug);
+          const cb = categoriesContainer.querySelector('input[data-slug="' + m.type_slug + '"]');
+          if (cb) cb.checked = true;
+        }
+
+        selectedId = id;
+        refreshAllViews();
+        updateInfoCard(id);
+
+        if (opts && opts.panToMap) {
+          const targetScale = Math.max(scale, 0.55);
+          centerOnMapPoint(m.x_px, m.y_px, targetScale, true);
+        }
+
+        if (opts && opts.scrollList) {
+          // Switch to Marcadores tab if needed
+          setActiveTab("list");
+          const itemEl = markerListPanel.querySelector('.marker-item[data-id="' + CSS.escape(id) + '"]');
+          if (itemEl) {
+            itemEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
+      }
+
+      function updateInfoCard(id) {
+        const m = markerById[id];
+        if (!m) {
+          infoCard.classList.remove("visible");
+          return;
+        }
+        const cat = catBySlug[m.type_slug];
+        const isDone = completedSet.has(m.id);
+
+        const bg = spriteBgPos(cat, 33, 44);
+        infoSprite.style.backgroundSize = bg.backgroundSize;
+        infoSprite.style.backgroundPosition = bg.backgroundPosition;
+
+        infoName.textContent = m.nome;
+        infoCat.textContent = m.categoria + " (" + m.categoria_en + ")";
+        infoPx.textContent = "X: " + m.x_px + " · Y: " + m.y_px;
+        infoPct.textContent = m.x_pct.toFixed(2) + "% · " + m.y_pct.toFixed(2) + "%";
+        infoCode.textContent = m.indicador;
+        infoGroup.textContent = m.grupo;
+
+        if (m.descricao) {
+          infoDesc.textContent = m.descricao;
+          infoDesc.classList.remove("hidden");
+        } else {
+          infoDesc.classList.add("hidden");
+        }
+
+        btnInfoToggleDone.classList.toggle("is-done", isDone);
+        btnInfoToggleDone.textContent = isDone ? "✓ Concluído (clique para desmarcar)" : "Marcar como concluído";
+
+        infoIgnLink.href = m.ign_id
+          ? "https://www.ign.com/maps/death-stranding-2-on-the-beach/australia?marker=" + encodeURIComponent(m.ign_id)
+          : DATA.source;
+
+        infoCard.classList.add("visible");
+      }
+
+      function closeInfoCard() {
+        selectedId = null;
+        infoCard.classList.remove("visible");
+        refreshAllViews();
+      }
+
+      // Map pan & zoom engine
+      function applyTransform(animate) {
+        if (animate) {
+          mapStage.classList.add("animating");
+          setTimeout(() => mapStage.classList.remove("animating"), 380);
+        } else {
+          mapStage.classList.remove("animating");
+        }
+        mapStage.style.transform = "translate3d(" + tx.toFixed(2) + "px, " + ty.toFixed(2) + "px, 0) scale(" + scale.toFixed(5) + ")";
+
+        // Keep markers crisp and well-proportioned at every zoom level (tip locked at x_px, y_px)
+        const targetScreenHeight = 30 + 18 * Math.min(1, scale / 0.85);
+        const pinScale = (targetScreenHeight / 88) / scale;
+        markersLayer.style.setProperty("--pin-scale", pinScale.toFixed(5));
+
+        zoomBadge.textContent = Math.round(scale * 100) + "%";
+      }
+
+      function fitMapToViewport(animate) {
+        const rect = mapViewport.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const pad = 24;
+        const fitScale = Math.min((rect.width - pad) / MAP_W, (rect.height - pad) / MAP_H);
+        minScale = Math.max(0.05, fitScale * 0.75);
+        scale = fitScale;
+        tx = (rect.width - MAP_W * scale) / 2;
+        ty = (rect.height - MAP_H * scale) / 2;
+        applyTransform(!!animate);
+      }
+
+      function centerOnMapPoint(px, py, targetScale, animate) {
+        const rect = mapViewport.getBoundingClientRect();
+        scale = Math.max(minScale, Math.min(maxScale, targetScale));
+        tx = rect.width / 2 - px * scale;
+        ty = rect.height / 2 - py * scale;
+        applyTransform(!!animate);
+      }
+
+      function zoomAtViewportPoint(newScale, vx, vy, animate) {
+        const clamped = Math.max(minScale, Math.min(maxScale, newScale));
+        const mapX = (vx - tx) / scale;
+        const mapY = (vy - ty) / scale;
+        scale = clamped;
+        tx = vx - mapX * scale;
+        ty = vy - mapY * scale;
+        applyTransform(!!animate);
+      }
+
+      // Mouse wheel zoom
+      mapViewport.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const rect = mapViewport.getBoundingClientRect();
+        const vx = e.clientX - rect.left;
+        const vy = e.clientY - rect.top;
+        const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
+        zoomAtViewportPoint(scale * factor, vx, vy, false);
+      }, { passive: false });
+
+      // Pointer pan & pinch-to-zoom
+      mapViewport.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0 && e.pointerType === "mouse") return;
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        mapViewport.setPointerCapture(e.pointerId);
+
+        if (activePointers.size === 1) {
+          isDragging = true;
+          dragMoved = false;
+          dragStartX = e.clientX;
+          dragStartY = e.clientY;
+          dragOriginTx = tx;
+          dragOriginTy = ty;
+          mapViewport.classList.add("dragging");
+        } else if (activePointers.size === 2) {
+          isDragging = false;
+          const pts = Array.from(activePointers.values());
+          pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+          pinchStartScale = scale;
+          const rect = mapViewport.getBoundingClientRect();
+          pinchMidX = (pts[0].x + pts[1].x) / 2 - rect.left;
+          pinchMidY = (pts[0].y + pts[1].y) / 2 - rect.top;
+          pinchStartTx = tx;
+          pinchStartTy = ty;
+        }
+      });
+
+      mapViewport.addEventListener("pointermove", (e) => {
+        // Update live cursor coordinates
+        const rect = mapViewport.getBoundingClientRect();
+        const mx = Math.round((e.clientX - rect.left - tx) / scale);
+        const my = Math.round((e.clientY - rect.top - ty) / scale);
+        if (mx >= 0 && mx <= MAP_W && my >= 0 && my <= MAP_H) {
+          coordsBar.textContent = "Cursor: X " + mx + " px · Y " + my + " px";
+        } else {
+          coordsBar.textContent = "Cursor: fora do mapa";
+        }
+
+        if (!activePointers.has(e.pointerId)) return;
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (activePointers.size === 2) {
+          const pts = Array.from(activePointers.values());
+          const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+          const nextScale = Math.max(minScale, Math.min(maxScale, pinchStartScale * (dist / pinchStartDist)));
+          const mapX = (pinchMidX - pinchStartTx) / pinchStartScale;
+          const mapY = (pinchMidY - pinchStartTy) / pinchStartScale;
+          const curMidX = (pts[0].x + pts[1].x) / 2 - rect.left;
+          const curMidY = (pts[0].y + pts[1].y) / 2 - rect.top;
+          scale = nextScale;
+          tx = curMidX - mapX * scale;
+          ty = curMidY - mapY * scale;
+          dragMoved = true;
+          applyTransform(false);
+        } else if (isDragging) {
+          const dx = e.clientX - dragStartX;
+          const dy = e.clientY - dragStartY;
+          if (Math.abs(dx) > 4 || Math.abs(dy) > 4) dragMoved = true;
+          tx = dragOriginTx + dx;
+          ty = dragOriginTy + dy;
+          applyTransform(false);
+        }
+      });
+
+      function endPointer(e) {
+        activePointers.delete(e.pointerId);
+        if (activePointers.size === 0) {
+          isDragging = false;
+          mapViewport.classList.remove("dragging");
+          setTimeout(() => { dragMoved = false; }, 0);
+        }
+      }
+
+      mapViewport.addEventListener("pointerup", endPointer);
+      mapViewport.addEventListener("pointercancel", endPointer);
+
+      // Zoom buttons
+      btnZoomIn.addEventListener("click", () => {
+        const rect = mapViewport.getBoundingClientRect();
+        zoomAtViewportPoint(scale * 1.35, rect.width / 2, rect.height / 2, true);
+      });
+
+      btnZoomOut.addEventListener("click", () => {
+        const rect = mapViewport.getBoundingClientRect();
+        zoomAtViewportPoint(scale / 1.35, rect.width / 2, rect.height / 2, true);
+      });
+
+      btnResetView.addEventListener("click", () => fitMapToViewport(true));
+
+      // Sidebar toggle & tabs
+      btnCloseSidebar.addEventListener("click", () => sidebar.classList.add("collapsed"));
+      btnToggleSidebar.addEventListener("click", () => sidebar.classList.toggle("collapsed"));
+
+      function setActiveTab(name) {
+        tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+        const isList = name === "list";
+        tabListControls.classList.toggle("hidden", !isList);
+        markerListPanel.classList.toggle("hidden", !isList);
+        categoriesPanel.classList.toggle("hidden", isList);
+      }
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => setActiveTab(btn.dataset.tab));
+      });
+
+      // Search & filters
+      searchInput.addEventListener("input", () => {
+        searchQuery = normalizeText(searchInput.value.trim());
+        btnClearSearch.classList.toggle("visible", searchInput.value.length > 0);
+        refreshAllViews();
+      });
+
+      btnClearSearch.addEventListener("click", () => {
+        searchInput.value = "";
+        searchQuery = "";
+        btnClearSearch.classList.remove("visible");
+        refreshAllViews();
+        searchInput.focus();
+      });
+
+      statusPillBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          statusFilter = btn.dataset.status;
+          statusPillBtns.forEach((b) => b.classList.toggle("active", b === btn));
+          refreshAllViews();
+        });
+      });
+
+      chkHideDoneMap.addEventListener("change", () => {
+        hideDoneOnMap = chkHideDoneMap.checked;
+        refreshAllViews();
+      });
+
+      btnCatAll.addEventListener("click", () => {
+        for (const c of DATA.categories) activeCategories.add(c.slug);
+        categoriesContainer.querySelectorAll('input[type="checkbox"]').forEach((cb) => (cb.checked = true));
+        refreshAllViews();
+      });
+
+      btnCatNone.addEventListener("click", () => {
+        activeCategories.clear();
+        categoriesContainer.querySelectorAll('input[type="checkbox"]').forEach((cb) => (cb.checked = false));
+        refreshAllViews();
+      });
+
+      // Info card buttons
+      btnInfoToggleDone.addEventListener("click", () => {
+        if (selectedId) toggleCompleted(selectedId);
+      });
+      btnCloseInfo.addEventListener("click", closeInfoCard);
+
+      // Export / Import / Clear progress
+      btnExportJson.addEventListener("click", () => {
+        const exportObj = {
+          app: "ds2-australia-map",
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          totalMarkers: DATA.markers.length,
+          completedCount: completedSet.size,
+          completedIds: Array.from(completedSet),
+        };
+        const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "ds2-australia-progresso.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Progresso exportado (" + completedSet.size + " checks).");
+      });
+
+      btnImportJson.addEventListener("click", () => importFileInput.click());
+
+      importFileInput.addEventListener("change", () => {
+        const file = importFileInput.files && importFileInput.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || "{}"));
+            const ids = Array.isArray(parsed) ? parsed : parsed.completedIds;
+            if (!Array.isArray(ids)) throw new Error("Formato inválido");
+            completedSet.clear();
+            let validCount = 0;
+            for (const id of ids) {
+              if (typeof id === "string" && markerById[id]) {
+                completedSet.add(id);
+                validCount++;
+              }
+            }
+            saveCompleted();
+            refreshAllViews();
+            showToast("Progresso importado: " + validCount + " marcadores concluídos.");
+          } catch (err) {
+            alert("Não foi possível importar o arquivo JSON. Verifique se ele foi exportado por este mapa.");
+          }
+          importFileInput.value = "";
+        };
+        reader.readAsText(file);
+      });
+
+      btnClearAll.addEventListener("click", () => {
+        if (completedSet.size === 0) {
+          showToast("Nenhum check marcado para limpar.");
+          return;
+        }
+        if (!confirm("Deseja realmente desmarcar todos os " + completedSet.size + " itens concluídos?")) return;
+        completedSet.clear();
+        saveCompleted();
+        refreshAllViews();
+        showToast("Todos os checks foram limpos.");
+      });
+
+      // Table Modal
+      function renderTable() {
+        const q = normalizeText(tableSearch.value.trim());
+        const catVal = tableCatFilter.value;
+        const stVal = tableStatusFilter.value;
+
+        const rows = DATA.markers.filter((m) => {
+          if (catVal && m.type_slug !== catVal) return false;
+          const isDone = completedSet.has(m.id);
+          if (stVal === "done" && !isDone) return false;
+          if (stVal === "pending" && isDone) return false;
+          if (q) {
+            const hay = normalizeText(m.nome + " " + m.indicador + " " + m.categoria + " " + m.categoria_en + " " + m.x_px + " " + m.y_px);
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        rows.sort((a, b) => {
+          let va, vb;
+          if (tableSortKey === "done") {
+            va = completedSet.has(a.id) ? 1 : 0;
+            vb = completedSet.has(b.id) ? 1 : 0;
+            return (va - vb) * tableSortDir;
+          }
+          if (tableSortKey === "x_px" || tableSortKey === "y_px") {
+            return (a[tableSortKey] - b[tableSortKey]) * tableSortDir;
+          }
+          va = String(a[tableSortKey] || "");
+          vb = String(b[tableSortKey] || "");
+          return va.localeCompare(vb, "pt-BR", { numeric: true, sensitivity: "base" }) * tableSortDir;
+        });
+
+        const frag = document.createDocumentFragment();
+        for (const m of rows) {
+          const cat = catBySlug[m.type_slug];
+          const isDone = completedSet.has(m.id);
+          const tr = document.createElement("tr");
+          if (isDone) tr.className = "done";
+
+          const tdCheck = document.createElement("td");
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.className = "item-check";
+          cb.checked = isDone;
+          cb.addEventListener("change", () => toggleCompleted(m.id));
+          tdCheck.appendChild(cb);
+
+          const tdIcon = document.createElement("td");
+          const icon = document.createElement("span");
+          icon.className = "sprite-mini";
+          const bg = spriteBgPos(cat, 21, 28);
+          icon.style.backgroundSize = bg.backgroundSize;
+          icon.style.backgroundPosition = bg.backgroundPosition;
+          tdIcon.appendChild(icon);
+
+          const tdCode = document.createElement("td");
+          const codeTag = document.createElement("span");
+          codeTag.className = "code-tag";
+          codeTag.textContent = m.indicador;
+          tdCode.appendChild(codeTag);
+
+          const tdName = document.createElement("td");
+          tdName.className = "col-name";
+          tdName.textContent = m.nome;
+
+          const tdCat = document.createElement("td");
+          tdCat.textContent = m.categoria;
+
+          const tdX = document.createElement("td");
+          tdX.className = "mono";
+          tdX.textContent = String(m.x_px);
+
+          const tdY = document.createElement("td");
+          tdY.className = "mono";
+          tdY.textContent = String(m.y_px);
+
+          const tdAct = document.createElement("td");
+          const goBtn = document.createElement("button");
+          goBtn.type = "button";
+          goBtn.className = "icon-btn";
+          goBtn.style.padding = "4px 8px";
+          goBtn.style.fontSize = "12px";
+          goBtn.textContent = "Ver no mapa";
+          goBtn.addEventListener("click", () => {
+            closeTableModal();
+            selectMarker(m.id, { panToMap: true, scrollList: true });
+          });
+          tdAct.appendChild(goBtn);
+
+          tr.appendChild(tdCheck);
+          tr.appendChild(tdIcon);
+          tr.appendChild(tdCode);
+          tr.appendChild(tdName);
+          tr.appendChild(tdCat);
+          tr.appendChild(tdX);
+          tr.appendChild(tdY);
+          tr.appendChild(tdAct);
+          frag.appendChild(tr);
+        }
+
+        tableBody.innerHTML = "";
+        tableBody.appendChild(frag);
+        tableRowCount.textContent = rows.length + " de " + DATA.markers.length + " marcadores";
+
+        // Update header sort highlights
+        document.querySelectorAll(".coord-table thead th[data-sort]").forEach((th) => {
+          th.classList.toggle("sorted", th.dataset.sort === tableSortKey);
+        });
+      }
+
+      function openTableModal() {
+        tableModal.classList.add("open");
+        renderTable();
+      }
+
+      function closeTableModal() {
+        tableModal.classList.remove("open");
+      }
+
+      btnOpenTable.addEventListener("click", openTableModal);
+      btnCloseTable.addEventListener("click", closeTableModal);
+      tableModal.addEventListener("click", (e) => {
+        if (e.target === tableModal) closeTableModal();
+      });
+
+      tableSearch.addEventListener("input", renderTable);
+      tableCatFilter.addEventListener("change", renderTable);
+      tableStatusFilter.addEventListener("change", renderTable);
+
+      document.querySelectorAll(".coord-table thead th[data-sort]").forEach((th) => {
+        th.addEventListener("click", () => {
+          const key = th.dataset.sort;
+          if (tableSortKey === key) tableSortDir *= -1;
+          else {
+            tableSortKey = key;
+            tableSortDir = 1;
+          }
+          renderTable();
+        });
+      });
+
+      // Download CSV (works both on GitHub Pages and offline via file://, with current status included)
+      btnDownloadCsv.addEventListener("click", () => {
+        const esc = (v) => {
+          const s = String(v == null ? "" : v);
+          return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+        };
+        const header = ["id", "indicador", "nome", "categoria", "categoria_en", "grupo", "x_px", "y_px", "x_pct", "y_pct", "concluido", "descricao"];
+        const lines = [header.join(",")];
+        for (const m of DATA.markers) {
+          lines.push([
+            m.id,
+            m.indicador,
+            m.nome,
+            m.categoria,
+            m.categoria_en,
+            m.grupo,
+            m.x_px,
+            m.y_px,
+            m.x_pct.toFixed(4),
+            m.y_pct.toFixed(4),
+            completedSet.has(m.id) ? "sim" : "nao",
+            m.descricao || "",
+          ].map(esc).join(","));
+        }
+        const blob = new Blob(["\uFEFF" + lines.join("\n") + "\n"], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "markers.csv";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("CSV baixado com todos os 297 marcadores!");
+      });
+
+      // Keyboard shortcuts
+      window.addEventListener("keydown", (e) => {
+        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT")) {
+          if (e.key === "Escape") e.target.blur();
+          return;
+        }
+        if (e.key === "Escape") {
+          if (tableModal.classList.contains("open")) closeTableModal();
+          else if (selectedId) closeInfoCard();
+        } else if (e.key === "+" || e.key === "=") {
+          const rect = mapViewport.getBoundingClientRect();
+          zoomAtViewportPoint(scale * 1.3, rect.width / 2, rect.height / 2, true);
+        } else if (e.key === "-") {
+          const rect = mapViewport.getBoundingClientRect();
+          zoomAtViewportPoint(scale / 1.3, rect.width / 2, rect.height / 2, true);
+        } else if (e.key === "0") {
+          fitMapToViewport(true);
+        }
+      });
+
+      // Boot sequence
+      buildCategoriesUI();
+      buildMapPins();
+      refreshAllViews();
+
+      function finishLoading() {
+        mapLoading.classList.add("hidden");
+        fitMapToViewport(false);
+      }
+
+      if (mapImage.complete && mapImage.naturalWidth > 0) {
+        finishLoading();
+      } else {
+        mapImage.addEventListener("load", finishLoading, { once: true });
+        mapImage.addEventListener("error", () => {
+          mapLoading.innerHTML = "<div>Não foi possível carregar <code>map.jpg</code>. Verifique se o arquivo está na mesma pasta do <code>index.html</code>.</div>";
+        }, { once: true });
+      }
+
+      window.addEventListener("resize", () => {
+        const rect = mapViewport.getBoundingClientRect();
+        if (rect.width && rect.height) {
+          minScale = Math.max(0.05, Math.min((rect.width - 24) / MAP_W, (rect.height - 24) / MAP_H) * 0.75);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
