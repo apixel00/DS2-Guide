@@ -1949,7 +1949,6 @@
       let dragOriginTy = 0;
 
       // Touch pinch state
-      const activePointers = new Map();
       let pinchStartDist = 0;
       let pinchStartScale = 1;
       let pinchMidX = 0;
@@ -2167,7 +2166,7 @@
 
           btn.addEventListener("click", (e) => {
             e.stopPropagation();
-            if (dragMoved || (performance.now() - lastTouchTapAt < 450)) return;
+            if (dragMoved || (performance.now() - lastTouchTapAt < 700)) return;
             selectMarker(m.id, { panToMap: false, scrollList: true });
           });
 
@@ -2783,125 +2782,214 @@
 
       // Prevent iOS Safari proprietary pinch-zoom on the page when pinching inside the map
       for (const evt of ["gesturestart", "gesturechange", "gestureend"]) {
-        mapViewport.addEventListener(evt, (e) => e.preventDefault(), { passive: false });
+        mapViewport.addEventListener(evt, (ev) => ev.preventDefault(), { passive: false });
       }
-      mapViewport.addEventListener("touchmove", (e) => {
-        if (e.touches && e.touches.length >= 2) e.preventDefault();
-      }, { passive: false });
 
       let lastTouchTapAt = -10000;
 
-      // Pointer pan & pinch-to-zoom (works across iOS Safari, iPadOS Safari, Android Chrome & Firefox)
-      mapViewport.addEventListener("pointerdown", (e) => {
-        if (e.button !== 0 && e.pointerType === "mouse") return;
-        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-        try { mapViewport.setPointerCapture(e.pointerId); } catch (_) { /* ignore on Firefox/Safari edge cases */ }
+      // ===== Touch input (phones & tablets) =====
+      // Driven ONLY by Touch Events: e.touches is always the exact list of fingers
+      // currently on the screen, so no stale/ghost pointer can ever turn a 1-finger
+      // swipe into a pinch. Touch-generated pointer events are ignored below.
+      let touchMode = "none"; // none | pan | pinch
+      let touchMoved = false;
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let touchPanStartTx = 0;
+      let touchPanStartTy = 0;
+      let touchTargetPinId = null;
+      let pinchMapX = 0;
+      let pinchMapY = 0;
 
-        if (activePointers.size === 1) {
-          isDragging = true;
-          dragMoved = false;
-          dragStartX = e.clientX;
-          dragStartY = e.clientY;
-          dragOriginTx = tx;
-          dragOriginTy = ty;
-          mapViewport.classList.add("dragging");
-        } else if (activePointers.size === 2) {
-          isDragging = false;
-          dragMoved = true;
-          pressedPinId = null;
-          const pts = Array.from(activePointers.values());
-          pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
-          pinchStartScale = scale;
-          const rect = mapViewport.getBoundingClientRect();
-          pinchMidX = (pts[0].x + pts[1].x) / 2 - rect.left;
-          pinchMidY = (pts[0].y + pts[1].y) / 2 - rect.top;
-          pinchStartTx = tx;
-          pinchStartTy = ty;
+      function pinIdFromTarget(target) {
+        const pin = target && target.closest ? target.closest(".map-pin") : null;
+        return pin && !pin.classList.contains("hidden") ? pin.dataset.id : null;
+      }
+
+      // Generous tap area: if the finger lands just beside a pin (common on dense
+      // clusters), pick the closest visible pin whose icon is within ~22 screen px.
+      function nearestPinIdAt(clientX, clientY) {
+        let bestId = null;
+        let bestScore = Infinity;
+        for (const m of DATA.markers) {
+          const pin = pinElById[m.id];
+          if (!pin || pin.classList.contains("hidden")) continue;
+          const r = pin.getBoundingClientRect();
+          if (!r.width || !r.height) continue;
+          // Icon body sits in the upper part of the pin; the tip is at the bottom.
+          const cx = r.left + r.width / 2;
+          const cy = r.top + r.height * 0.42;
+          const dx = Math.max(0, Math.abs(clientX - cx) - r.width * 0.5);
+          const dy = Math.max(0, Math.abs(clientY - cy) - r.height * 0.42);
+          const d = Math.hypot(dx, dy);
+          if (d <= 22 && d < bestScore) { bestScore = d; bestId = m.id; }
         }
+        return bestId;
+      }
+
+      function beginTouchPan(t, keepMoved) {
+        touchMode = "pan";
+        touchStartX = t.clientX;
+        touchStartY = t.clientY;
+        touchPanStartTx = tx;
+        touchPanStartTy = ty;
+        if (!keepMoved) touchMoved = false;
+      }
+
+      function beginTouchPinch(t1, t2) {
+        touchMode = "pinch";
+        touchMoved = true;
+        touchTargetPinId = null;
+        pinchStartDist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY) || 1;
+        pinchStartScale = scale;
+        const rect = mapViewport.getBoundingClientRect();
+        const midX = (t1.clientX + t2.clientX) / 2 - rect.left;
+        const midY = (t1.clientY + t2.clientY) / 2 - rect.top;
+        pinchMapX = (midX - tx) / scale;
+        pinchMapY = (midY - ty) / scale;
+      }
+
+      mapViewport.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 1) {
+          const t = e.touches[0];
+          beginTouchPan(t, false);
+          touchTargetPinId = pinIdFromTarget(e.target);
+          if (!touchTargetPinId) touchTargetPinId = nearestPinIdAt(t.clientX, t.clientY);
+        } else if (e.touches.length >= 2) {
+          beginTouchPinch(e.touches[0], e.touches[1]);
+          if (e.cancelable) e.preventDefault();
+        }
+      }, { passive: false });
+
+      mapViewport.addEventListener("touchmove", (e) => {
+        if (e.touches.length >= 2) {
+          if (touchMode !== "pinch") beginTouchPinch(e.touches[0], e.touches[1]);
+          if (e.cancelable) e.preventDefault();
+          const t1 = e.touches[0];
+          const t2 = e.touches[1];
+          const dist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY) || 1;
+          const nextScale = Math.max(minScale, Math.min(maxScale, pinchStartScale * (dist / Math.max(10, pinchStartDist))));
+          const rect = mapViewport.getBoundingClientRect();
+          const curMidX = (t1.clientX + t2.clientX) / 2 - rect.left;
+          const curMidY = (t1.clientY + t2.clientY) / 2 - rect.top;
+          scale = nextScale;
+          tx = curMidX - pinchMapX * scale;
+          ty = curMidY - pinchMapY * scale;
+          applyTransform(false);
+          return;
+        }
+        if (e.touches.length === 1 && touchMode === "pan") {
+          const t = e.touches[0];
+          const dx = t.clientX - touchStartX;
+          const dy = t.clientY - touchStartY;
+          if (!touchMoved && Math.hypot(dx, dy) > 10) touchMoved = true;
+          if (touchMoved) {
+            // 1 finger always pans, never zooms
+            tx = touchPanStartTx + dx;
+            ty = touchPanStartTy + dy;
+            if (e.cancelable) e.preventDefault();
+            applyTransform(false);
+          }
+        }
+      }, { passive: false });
+
+      mapViewport.addEventListener("touchend", (e) => {
+        if (e.touches.length === 0) {
+          const wasTap = touchMode === "pan" && !touchMoved;
+          const tapPinId = touchTargetPinId;
+          touchMode = "none";
+          touchTargetPinId = null;
+          touchMoved = false;
+          if (wasTap) {
+            lastTouchTapAt = performance.now();
+            if (e.cancelable) e.preventDefault(); // suppress delayed synthetic mouse click
+            if (tapPinId) {
+              selectMarker(tapPinId, { panToMap: false, scrollList: true });
+            } else if (selectedId) {
+              closeInfoCard();
+            }
+          } else {
+            lastTouchTapAt = performance.now();
+          }
+        } else if (e.touches.length === 1 && touchMode === "pinch") {
+          // One finger lifted after a pinch: keep panning with the remaining finger,
+          // and never treat lifting it as a tap.
+          beginTouchPan(e.touches[0], true);
+          touchMoved = true;
+          touchTargetPinId = null;
+        }
+      }, { passive: false });
+
+      mapViewport.addEventListener("touchcancel", () => {
+        touchMode = "none";
+        touchTargetPinId = null;
+        touchMoved = false;
+      });
+
+      // ===== Mouse / pen input (desktop) — touch pointers are handled above =====
+      let mouseDownPinId = null;
+      let mousePointerId = null;
+
+      mapViewport.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "touch") return;
+        if (e.button !== 0) return;
+        mousePointerId = e.pointerId;
+        mouseDownPinId = pinIdFromTarget(e.target);
+        isDragging = true;
+        dragMoved = false;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        dragOriginTx = tx;
+        dragOriginTy = ty;
       });
 
       mapViewport.addEventListener("pointermove", (e) => {
-        // Update live canonical cursor coordinates (mouse/pen only)
+        if (e.pointerType === "touch") return;
         const rect = mapViewport.getBoundingClientRect();
-        if (e.pointerType !== "touch") {
-          const mx = Math.round(((e.clientX - rect.left - tx) / scale) / STAGE_SCALE_X);
-          const my = Math.round(((e.clientY - rect.top - ty) / scale) / STAGE_SCALE_Y);
-          if (mx >= 0 && mx <= MAP_W && my >= 0 && my <= MAP_H) {
-            coordsBar.textContent = "Cursor: X " + mx + " px · Y " + my + " px";
-          } else {
-            coordsBar.textContent = "Cursor: fora do mapa";
-          }
+        const mx = Math.round(((e.clientX - rect.left - tx) / scale) / STAGE_SCALE_X);
+        const my = Math.round(((e.clientY - rect.top - ty) / scale) / STAGE_SCALE_Y);
+        if (mx >= 0 && mx <= MAP_W && my >= 0 && my <= MAP_H) {
+          coordsBar.textContent = "Cursor: X " + mx + " px · Y " + my + " px";
+        } else {
+          coordsBar.textContent = "Cursor: fora do mapa";
         }
 
-        if (!activePointers.has(e.pointerId)) return;
-        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-
-        if (activePointers.size === 2) {
-          const pts = Array.from(activePointers.values());
-          const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
-          const nextScale = Math.max(minScale, Math.min(maxScale, pinchStartScale * (dist / pinchStartDist)));
-          const mapX = (pinchMidX - pinchStartTx) / pinchStartScale;
-          const mapY = (pinchMidY - pinchStartTy) / pinchStartScale;
-          const curMidX = (pts[0].x + pts[1].x) / 2 - rect.left;
-          const curMidY = (pts[0].y + pts[1].y) / 2 - rect.top;
-          scale = nextScale;
-          tx = curMidX - mapX * scale;
-          ty = curMidY - mapY * scale;
+        if (!isDragging || e.pointerId !== mousePointerId) return;
+        const dx = e.clientX - dragStartX;
+        const dy = e.clientY - dragStartY;
+        if (!dragMoved && (Math.abs(dx) > 4 || Math.abs(dy) > 4)) {
           dragMoved = true;
-          applyTransform(false);
-        } else if (isDragging) {
-          const dx = e.clientX - dragStartX;
-          const dy = e.clientY - dragStartY;
-          const dragThreshold = e.pointerType === "touch" ? 10 : 4;
-          if (Math.abs(dx) > dragThreshold || Math.abs(dy) > dragThreshold) dragMoved = true;
+          mapViewport.classList.add("dragging");
+          // Capture only once a drag really starts, so plain clicks on pins stay native
+          try { mapViewport.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ }
+        }
+        if (dragMoved) {
           tx = dragOriginTx + dx;
           ty = dragOriginTy + dy;
           applyTransform(false);
         }
       });
 
-      function endPointer(e) {
-        const wasTouch = e.pointerType === "touch";
-        const wasCancel = e.type === "pointercancel" || e.type === "lostpointercapture";
-        activePointers.delete(e.pointerId);
-        if (activePointers.size === 0) {
-          const tapped = wasTouch && !wasCancel && !dragMoved;
-          const tapPinId = pressedPinId;
-          isDragging = false;
-          mapViewport.classList.remove("dragging");
-          if (tapped) {
-            pressedPinId = null;
-            lastTouchTapAt = performance.now();
-            if (tapPinId) {
-              selectMarker(tapPinId, { panToMap: false, scrollList: true });
-            } else if (selectedId) {
-              closeInfoCard();
-            }
-          }
-          if (wasCancel) pressedPinId = null;
-          setTimeout(() => { dragMoved = false; }, 0);
-        }
+      function endMousePointer(e) {
+        if (e.pointerType === "touch") return;
+        if (e.pointerId !== mousePointerId) return;
+        mousePointerId = null;
+        isDragging = false;
+        mapViewport.classList.remove("dragging");
+        try { if (mapViewport.hasPointerCapture && mapViewport.hasPointerCapture(e.pointerId)) mapViewport.releasePointerCapture(e.pointerId); } catch (_) { /* ignore */ }
+        setTimeout(() => { dragMoved = false; }, 0);
       }
 
-      mapViewport.addEventListener("pointerup", endPointer);
-      mapViewport.addEventListener("pointercancel", endPointer);
-      mapViewport.addEventListener("lostpointercapture", endPointer);
-
-      // The viewport calls setPointerCapture on pointerdown, so the ensuing "click"
-      // is retargeted to the viewport. Remember which pin (if any) was pressed.
-      let pressedPinId = null;
-      mapViewport.addEventListener("pointerdown", (e) => {
-        const pin = e.target.closest ? e.target.closest(".map-pin") : null;
-        pressedPinId = pin ? pin.dataset.id : null;
-      }, true);
+      mapViewport.addEventListener("pointerup", endMousePointer);
+      mapViewport.addEventListener("pointercancel", endMousePointer);
+      window.addEventListener("pointerup", (e) => { if (isDragging) endMousePointer(e); });
 
       // Click on empty map space (not a drag) closes the balloon; click on a pin selects it
       mapViewport.addEventListener("click", (e) => {
-        if (performance.now() - lastTouchTapAt < 450) { pressedPinId = null; return; }
-        if (dragMoved) { pressedPinId = null; return; }
-        const directPin = e.target.closest ? e.target.closest(".map-pin") : null;
-        const pinId = directPin ? directPin.dataset.id : pressedPinId;
-        pressedPinId = null;
+        if (performance.now() - lastTouchTapAt < 700) { mouseDownPinId = null; return; }
+        if (dragMoved) { mouseDownPinId = null; return; }
+        const pinId = pinIdFromTarget(e.target) || mouseDownPinId;
+        mouseDownPinId = null;
         if (pinId) {
           selectMarker(pinId, { panToMap: false, scrollList: true });
           return;
